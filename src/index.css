@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #050a12;
+    color: #f1f5f9;
+    font-family: "Bahnschrift", "DIN Alternate", "Segoe UI", "Trebuchet MS", system-ui, -apple-system, sans-serif;
+    touch-action: none;
+    overscroll-behavior: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+.font-display {
+  font-family: "Bahnschrift", "DIN Alternate", "Franklin Gothic Medium", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.font-num {
+  font-family: "Cascadia Mono", "Consolas", "SFMono-Regular", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fusionPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.7), 0 0 28px rgba(34, 211, 238, 0.35), 0 0 42px rgba(250, 204, 21, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(250, 204, 21, 1), 0 0 40px rgba(34, 211, 238, 0.6), 0 0 56px rgba(232, 121, 249, 0.38);
+  }
+}
+
+@keyframes bossAlertSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.96);
+  }
+  15%,
+  80% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) scale(1.02);
+  }
+}
+
+@keyframes evoBanner {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+  }
+  18%,
+  78% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px) scale(1.04);
+  }
+}
+
+.animate-modal-enter {
+  animation: modalEnter 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-card-reveal {
+  animation: cardReveal 210ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fusion-pulse {
+  animation: fusionPulse 1.8s ease-in-out infinite;
+}
+
+.animate-boss-alert {
+  animation: bossAlertSlide 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-evo-banner {
+  animation: evoBanner 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-modal-enter,
+  .animate-card-reveal,
+  .animate-fusion-pulse,
+  .animate-boss-alert,
+  .animate-evo-banner {
+    animation: none;
+  }
+}

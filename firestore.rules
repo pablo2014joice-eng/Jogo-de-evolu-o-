@@ -1,0 +1,126 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Default-deny catch-all safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Global hardened primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    // 3. Entity validation blueprint (no existing() or diff() inside)
+    function isValidLeaderboardEntry(data) {
+      return data.keys().hasAll([
+        'ownerId',
+        'displayName',
+        'totalPlayTime',
+        'bestRunTime',
+        'bestWave',
+        'isPublic',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'ownerId',
+        'displayName',
+        'totalPlayTime',
+        'totalCoins',
+        'bestRunTime',
+        'bestWave',
+        'isPublic',
+        'createdAt',
+        'updatedAt'
+      ])
+      && isValidId(data.ownerId)
+      && data.ownerId == request.auth.uid
+      && data.displayName is string
+      && data.displayName.size() >= 1
+      && data.displayName.size() <= 32
+      && data.totalPlayTime is number
+      && data.totalPlayTime >= 0
+      && data.totalPlayTime <= 315360000
+      && (!('totalCoins' in data) || (
+        data.totalCoins is number
+        && data.totalCoins >= 0
+        && data.totalCoins <= 1000000000000
+      ))
+      && data.bestRunTime is number
+      && data.bestRunTime >= 0
+      && data.bestRunTime <= 86400
+      && data.bestWave is number
+      && data.bestWave >= 1
+      && data.bestWave <= 10000
+      && data.isPublic is bool
+      && data.isPublic == true
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    // 4. Public non-PII playtime & coins leaderboard
+    match /leaderboard/{userId} {
+      allow get: if isValidId(userId) && (
+        (isSignedIn() && request.auth.uid == userId) ||
+        (resource != null && existing().isPublic == true)
+      );
+      allow list: if existing().isPublic == true && request.query.limit <= 50;
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidLeaderboardEntry(incoming())
+        && incoming().totalPlayTime <= 7200
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidLeaderboardEntry(incoming())
+        && (
+          // Action: Sync playtime, cumulative coins & personal records (ownerId and createdAt immutable)
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName',
+            'totalPlayTime',
+            'totalCoins',
+            'bestRunTime',
+            'bestWave',
+            'updatedAt'
+          ])
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().totalPlayTime >= existing().totalPlayTime
+          && incoming().totalPlayTime <= existing().totalPlayTime + 7200
+          && (
+            !('totalCoins' in incoming())
+            || !('totalCoins' in existing())
+            || incoming().totalCoins >= existing().totalCoins
+          )
+          && incoming().bestRunTime >= existing().bestRunTime
+          && incoming().bestWave >= existing().bestWave
+          && incoming().updatedAt == request.time
+        );
+
+      allow delete: if false;
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "entities": {
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public playtime leaderboard record without PII for Neon Swarm: Evolution ranking and exclusive #1 Champion medal.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player who owns this record.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public pilot nickname shown in the leaderboard.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "totalPlayTime": {
+          "type": "number",
+          "description": "Cumulative seconds played across all sessions (monotonically non-decreasing)."
+        },
+        "totalCoins": {
+          "type": "number",
+          "description": "Cumulative lifetime coins earned across all sessions (monotonically non-decreasing)."
+        },
+        "bestRunTime": {
+          "type": "number",
+          "description": "Best single-run survival duration in seconds."
+        },
+        "bestWave": {
+          "type": "number",
+          "description": "Highest wave reached by the player."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Explicitly marks the non-PII entry as eligible for public leaderboard listing."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the entry was first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the entry was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "totalPlayTime",
+        "bestRunTime",
+        "bestWave",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/leaderboard/{userId}": {
+      "schema": {
+        "$ref": "#/entities/LeaderboardEntry"
+      },
+      "description": "Public playtime leaderboard entries indexed by totalPlayTime desc. Contains zero PII (no email, phone, or address)."
+    }
+  }
+}

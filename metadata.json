@@ -1,0 +1,6 @@
+{
+  "name": "Neon Swarm: Evolution",
+  "description": "Jogo 2D de ação e sobrevivência em arena sci-fi com upgrades roguelite, chefes, fusão secreta de armas e hangar de melhorias permanentes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
