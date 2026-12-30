@@ -1,12 +1,13 @@
 {
   "projectId": "neow-2fd46",
-  "appId": "1:1010626615121:web:4624aed736cfa1b9cc6570",
-  "apiKey": "AIzaSyCr5SbzkJD03dzcIh3nI950_f5vkDC6Y8c",
-    "authDomain": "neow-2fd46.firebaseapp.com",
+  "appId": "1:1010626615121:web:e46aeef0a99cac7ecc6570",
+  "apiKey": "AIzaSyBrWTv7qZyd-B_VUqOezJYgYal9qU8X28c",
+  "authDomain": "neow-2fd46.firebaseapp.com",
   "firestoreDatabaseId": "(default)",
   "storageBucket": "neow-2fd46.firebasestorage.app",
   "messagingSenderId": "1010626615121",
-  "measurementId": "G-ZB5HSWHDS2",
+  "measurementId": "G-7LTKK3V202",
   "oAuthClientId": "",
   "recaptchaSiteKey": ""
 }
+
