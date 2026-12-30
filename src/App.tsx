@@ -9,7 +9,7 @@ import {
   ShopOverlay,
   TitleOverlay,
 } from './components/Overlays';
-import { subscribeToAuth, syncLeaderboardEntry } from './firebase';
+import { resolveGoogleRedirect, subscribeToAuth, syncLeaderboardEntry } from './firebase';
 import { NeonSwarmEngine } from './game/engine';
 import { HudSnapshot } from './game/types';
 
@@ -50,6 +50,7 @@ function NeonSwarmApp() {
   const [showRank, setShowRank] = useState(false);
 
   useEffect(() => {
+    void resolveGoogleRedirect();
     const unsub = subscribeToAuth((u) => {
       setUser(u);
     });

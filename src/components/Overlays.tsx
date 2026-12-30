@@ -83,15 +83,17 @@ export function TitleOverlay({ hud, onPlay, onContinue, onOpenShop, onOpenRank, 
         <div className="flex flex-col sm:flex-row flex-wrap items-center gap-3 mt-1 w-full max-w-sm sm:max-w-none justify-center">
           {hud.savedRun && (
             <button
+              type="button"
               onClick={onContinue}
-              className="pointer-events-auto w-full sm:w-auto min-w-[205px] min-h-[54px] px-8 py-3.5 rounded-lg bg-emerald-400 text-[#03140E] font-display font-extrabold text-lg sm:text-xl tracking-wider hover:bg-emerald-300 active:scale-[0.98] transition-all cursor-pointer shadow-[0_0_28px_rgba(52,211,153,0.45)]"
+              className="pointer-events-auto touch-manipulation w-full sm:w-auto min-w-[205px] min-h-[54px] px-8 py-3.5 rounded-lg bg-emerald-400 text-[#03140E] font-display font-extrabold text-lg sm:text-xl tracking-wider hover:bg-emerald-300 active:scale-[0.98] transition-all cursor-pointer shadow-[0_0_28px_rgba(52,211,153,0.45)]"
             >
               CONTINUAR
             </button>
           )}
           <button
+            type="button"
             onClick={onPlay}
-            className={`pointer-events-auto w-full sm:w-auto min-w-[180px] min-h-[54px] px-9 py-3.5 rounded-lg font-display font-extrabold text-xl tracking-wider active:scale-[0.98] transition-all cursor-pointer ${
+            className={`pointer-events-auto touch-manipulation w-full sm:w-auto min-w-[180px] min-h-[54px] px-9 py-3.5 rounded-lg font-display font-extrabold text-xl tracking-wider active:scale-[0.98] transition-all cursor-pointer ${
               hud.savedRun
                 ? 'bg-[#081326]/90 border border-cyan-400/55 text-cyan-200 hover:bg-[#0D1E3B] hover:border-cyan-300'
                 : 'bg-cyan-400 text-[#04101B] hover:bg-cyan-300 shadow-[0_0_28px_rgba(34,211,238,0.45)]'
@@ -100,15 +102,17 @@ export function TitleOverlay({ hud, onPlay, onContinue, onOpenShop, onOpenRank, 
             {hud.savedRun ? 'NOVA PARTIDA' : 'JOGAR'}
           </button>
           <button
+            type="button"
             onClick={onOpenShop}
-            className="pointer-events-auto w-full sm:w-auto min-w-[175px] min-h-[54px] px-6 py-3.5 rounded-lg bg-[#081326]/90 border border-amber-300/45 text-amber-200 font-display font-bold text-base sm:text-lg tracking-wider hover:bg-[#0D1E3B] hover:border-amber-300 active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2"
+            className="pointer-events-auto touch-manipulation w-full sm:w-auto min-w-[175px] min-h-[54px] px-6 py-3.5 rounded-lg bg-[#081326]/90 border border-amber-300/45 text-amber-200 font-display font-bold text-base sm:text-lg tracking-wider hover:bg-[#0D1E3B] hover:border-amber-300 active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2"
           >
             <CoinIcon className="w-5 h-5" />
             <span>LOJA / HANGAR</span>
           </button>
           <button
+            type="button"
             onClick={onOpenRank}
-            className="pointer-events-auto w-full sm:w-auto min-w-[155px] min-h-[54px] px-6 py-3.5 rounded-lg bg-[#0F1028]/90 border border-purple-400/55 text-purple-200 font-display font-bold text-base sm:text-lg tracking-wider hover:bg-[#1B163D] hover:border-purple-300 active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2"
+            className="pointer-events-auto touch-manipulation w-full sm:w-auto min-w-[155px] min-h-[54px] px-6 py-3.5 rounded-lg bg-[#0F1028]/90 border border-purple-400/55 text-purple-200 font-display font-bold text-base sm:text-lg tracking-wider hover:bg-[#1B163D] hover:border-purple-300 active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2"
           >
             <TrophyIcon className="w-5 h-5 text-amber-300" />
             <span>RANKING</span>

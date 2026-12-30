@@ -3,8 +3,10 @@ import {
   GoogleAuthProvider,
   User,
   getAuth,
+  getRedirectResult,
   onAuthStateChanged,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
 } from 'firebase/auth';
 import {
@@ -435,12 +437,70 @@ export function subscribeToAuth(cb: (user: User | null) => void): () => void {
   return onAuthStateChanged(auth, cb);
 }
 
+export async function resolveGoogleRedirect(): Promise<User | null> {
+  try {
+    const result = await getRedirectResult(auth);
+    return result?.user ?? null;
+  } catch (err) {
+    console.warn('Google redirect sign-in error:', err);
+    return null;
+  }
+}
+
+function getAuthErrorMessage(code: string): string {
+  const host = typeof window !== 'undefined' ? window.location.hostname : '';
+  switch (code) {
+    case 'auth/unauthorized-domain':
+      return `Domínio (${host}) não autorizado no login do Google. Adicione este domínio em Firebase Auth → Domínios autorizados.`;
+    case 'auth/popup-blocked':
+      return 'O navegador bloqueou a janela de login do Google. Permita pop-ups para este site e tente novamente.';
+    case 'auth/network-request-failed':
+      return 'Sem conexão para entrar com Google. Verifique sua internet e tente novamente.';
+    case 'auth/cancelled-popup-request':
+      return '';
+    case 'auth/popup-closed-by-user':
+      return '';
+    case 'auth/operation-not-allowed':
+      return 'Login com Google não está ativado no projeto Firebase.';
+    default:
+      return code
+        ? `Não foi possível entrar com Google (${code}). Tente novamente.`
+        : 'Não foi possível entrar com Google. Tente novamente.';
+  }
+}
+
 export async function signInWithGoogle(): Promise<User | null> {
   try {
     const result = await signInWithPopup(auth, googleProvider);
     return result.user;
-  } catch {
-    return null;
+  } catch (err: unknown) {
+    const code =
+      typeof err === 'object' && err !== null && 'code' in err
+        ? String((err as { code?: unknown }).code ?? '')
+        : '';
+
+    const canRedirect =
+      typeof window !== 'undefined' &&
+      (code === 'auth/popup-blocked' ||
+        code === 'auth/operation-not-supported-in-this-environment' ||
+        code === 'auth/web-storage-unsupported');
+
+    if (canRedirect) {
+      let isTopLevel = false;
+      try {
+        isTopLevel = window.self === window.top;
+      } catch {
+        isTopLevel = false;
+      }
+      if (isTopLevel) {
+        await signInWithRedirect(auth, googleProvider);
+        return null;
+      }
+    }
+
+    const message = getAuthErrorMessage(code);
+    if (!message) return null;
+    throw new Error(message);
   }
 }
 

@@ -557,8 +557,12 @@ export function LeaderboardOverlay({
         });
         await loadRank();
       }
-    } catch {
-      setErrorMsg('Falha ao entrar com Google. Tente novamente.');
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error && err.message
+          ? err.message
+          : 'Falha ao entrar com Google. Tente novamente.';
+      setErrorMsg(msg);
     } finally {
       setAuthBusy(false);
     }
@@ -755,9 +759,10 @@ export function LeaderboardOverlay({
 
             {!user ? (
               <button
+                type="button"
                 onClick={() => void handleSignIn()}
                 disabled={authBusy}
-                className="shrink-0 min-h-[38px] px-3.5 py-1.5 rounded-lg bg-amber-400 text-[#1C1003] font-display font-black text-xs border border-yellow-100 hover:bg-amber-300 transition-colors cursor-pointer"
+                className="shrink-0 min-h-[40px] px-3.5 py-1.5 rounded-lg bg-amber-400 text-[#1C1003] font-display font-black text-xs border border-yellow-100 hover:bg-amber-300 transition-colors cursor-pointer touch-manipulation"
               >
                 {authBusy ? 'ENTRANDO...' : 'ENTRAR COM GOOGLE'}
               </button>
