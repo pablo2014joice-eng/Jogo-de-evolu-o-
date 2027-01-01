@@ -370,6 +370,71 @@ export function recordSeasonCheckpoint(
   }
 }
 
+const SEASON_BASELINE_KEY = 'neon_swarm_rank_season_baseline_v1';
+
+interface SeasonRankBaseline {
+  seasonNumber: number;
+  basePlayTime: number;
+  baseCoins: number;
+}
+
+/**
+ * Computes seasonal rank time and seasonal rank coins.
+ * When the rank season rolls over, BOTH reset to 0 for the rank ONLY —
+ * the player's actual Hangar coins (save.coins) are NEVER reduced or removed.
+ */
+export function getSeasonRankValues(
+  currentSeasonNumber: number,
+  lifetimePlayTime: number,
+  lifetimeCoins: number
+): { rankPlayTime: number; rankCoins: number; didReset: boolean } {
+  const safeTime = Math.max(0, Math.floor(Number.isFinite(lifetimePlayTime) ? lifetimePlayTime : 0));
+  const safeCoins = Math.max(0, Math.floor(Number.isFinite(lifetimeCoins) ? lifetimeCoins : 0));
+
+  try {
+    const raw = window.localStorage.getItem(SEASON_BASELINE_KEY);
+    const parsed = raw ? (JSON.parse(raw) as Partial<SeasonRankBaseline>) : null;
+
+    if (!parsed || typeof parsed.seasonNumber !== 'number') {
+      const init: SeasonRankBaseline = {
+        seasonNumber: currentSeasonNumber,
+        basePlayTime: 0,
+        baseCoins: 0,
+      };
+      window.localStorage.setItem(SEASON_BASELINE_KEY, JSON.stringify(init));
+      return { rankPlayTime: safeTime, rankCoins: safeCoins, didReset: false };
+    }
+
+    if (parsed.seasonNumber < currentSeasonNumber) {
+      // Rank season ended! Snapshot lifetime totals as baseline so rank resets cleanly to 0
+      const resetBaseline: SeasonRankBaseline = {
+        seasonNumber: currentSeasonNumber,
+        basePlayTime: safeTime,
+        baseCoins: safeCoins,
+      };
+      window.localStorage.setItem(SEASON_BASELINE_KEY, JSON.stringify(resetBaseline));
+      return { rankPlayTime: 0, rankCoins: 0, didReset: true };
+    }
+
+    const baseTime =
+      typeof parsed.basePlayTime === 'number' && Number.isFinite(parsed.basePlayTime)
+        ? Math.max(0, Math.floor(parsed.basePlayTime))
+        : 0;
+    const baseCoins =
+      typeof parsed.baseCoins === 'number' && Number.isFinite(parsed.baseCoins)
+        ? Math.max(0, Math.floor(parsed.baseCoins))
+        : 0;
+
+    return {
+      rankPlayTime: Math.max(0, safeTime - baseTime),
+      rankCoins: Math.max(0, safeCoins - baseCoins),
+      didReset: false,
+    };
+  } catch {
+    return { rankPlayTime: safeTime, rankCoins: safeCoins, didReset: false };
+  }
+}
+
 export const COIN_MEDAL_THRESHOLDS: Record<MedalTier, string> = {
   campeao: '#1 ÚNICO',
   obsidia: '500K+ MOEDAS',
@@ -523,17 +588,27 @@ export async function fetchLeaderboard(): Promise<LeaderboardEntry[]> {
       limit(50)
     );
     const snap = await getDocs(q);
-    const list: LeaderboardEntry[] = snap.docs.map((d, idx) => {
+    const season = getSeasonInfo();
+    const list: LeaderboardEntry[] = snap.docs.map((d) => {
       const data = d.data();
-      const totalPlayTime =
-        typeof data.totalPlayTime === 'number' && Number.isFinite(data.totalPlayTime)
+      const rawUpdatedAt = data.updatedAt as { toMillis?: () => number } | undefined;
+      const updatedMs =
+        rawUpdatedAt && typeof rawUpdatedAt.toMillis === 'function'
+          ? rawUpdatedAt.toMillis()
+          : Date.now();
+      const isFromPreviousSeason = updatedMs < season.startMs;
+
+      const totalPlayTime = isFromPreviousSeason
+        ? 0
+        : typeof data.totalPlayTime === 'number' && Number.isFinite(data.totalPlayTime)
           ? Math.max(0, data.totalPlayTime)
           : 0;
-      const totalCoins =
-        typeof data.totalCoins === 'number' && Number.isFinite(data.totalCoins)
+      const totalCoins = isFromPreviousSeason
+        ? 0
+        : typeof data.totalCoins === 'number' && Number.isFinite(data.totalCoins)
           ? Math.max(0, Math.floor(data.totalCoins))
           : 0;
-      const rank = idx + 1;
+
       return {
         ownerId: String(data.ownerId ?? d.id),
         displayName: sanitizeDisplayName(String(data.displayName ?? 'Piloto Neon')),
@@ -547,14 +622,23 @@ export async function fetchLeaderboard(): Promise<LeaderboardEntry[]> {
           typeof data.bestWave === 'number' && Number.isFinite(data.bestWave)
             ? Math.max(1, Math.floor(data.bestWave))
             : 1,
-        rank,
-        medal: getMedalForRank(rank, totalPlayTime),
-        coinRank: rank,
-        coinMedal: getMedalForCoinRank(rank, totalCoins),
+        rank: 1,
+        medal: 'unranked',
+        coinRank: 1,
+        coinMedal: 'unranked',
       };
     });
 
-    // Compute coin rankings deterministically without needing a second composite Firestore index
+    // Re-sort deterministically by active season time (with expired-season entries reset to 0)
+    list.sort((a, b) =>
+      b.totalPlayTime !== a.totalPlayTime ? b.totalPlayTime - a.totalPlayTime : b.totalCoins - a.totalCoins
+    );
+    list.forEach((item, idx) => {
+      item.rank = idx + 1;
+      item.medal = getMedalForRank(idx + 1, item.totalPlayTime);
+    });
+
+    // Compute coin rankings deterministically for the active season
     const sortedByCoins = [...list].sort((a, b) =>
       b.totalCoins !== a.totalCoins ? b.totalCoins - a.totalCoins : b.totalPlayTime - a.totalPlayTime
     );

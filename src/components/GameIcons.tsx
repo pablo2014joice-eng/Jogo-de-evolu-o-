@@ -295,6 +295,56 @@ export function UpgradeIcon({ id, className = 'w-7 h-7' }: { id: UpgradeId; clas
           <circle cx="16" cy="16" r="4.2" fill="currentColor" />
         </svg>
       );
+    case 'shuriken':
+      return (
+        <svg viewBox="0 0 32 32" className={className} fill="none">
+          <path
+            d="M16 3L19.5 12.5L29 16L19.5 19.5L16 29L12.5 19.5L3 16L12.5 12.5L16 3Z"
+            fill="currentColor"
+            fillOpacity="0.32"
+            stroke="currentColor"
+            strokeWidth="2.1"
+            strokeLinejoin="round"
+          />
+          <circle cx="16" cy="16" r="3.4" fill="#0B1022" stroke="currentColor" strokeWidth="2" />
+        </svg>
+      );
+    case 'laserRing':
+      return (
+        <svg viewBox="0 0 32 32" className={className} fill="none">
+          <circle cx="16" cy="16" r="5" fill="currentColor" fillOpacity="0.3" stroke="currentColor" strokeWidth="2" />
+          <path d="M16 2V9M16 23V30M2 16H9M23 16H30M6 6L11 11M21 21L26 26M26 6L21 11M11 21L6 26" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
+        </svg>
+      );
+    case 'homingArc':
+      return (
+        <svg viewBox="0 0 32 32" className={className} fill="none">
+          <path d="M5 24C8 14 14 8 25 7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M19 4L26 7L22 14" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M9 27C14 21 19 18 27 17" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" opacity="0.72" />
+          <circle cx="6" cy="24" r="2.6" fill="currentColor" />
+        </svg>
+      );
+    case 'nanoBees':
+      return (
+        <svg viewBox="0 0 32 32" className={className} fill="none">
+          <polygon points="16,5 21,10 16,15 11,10" fill="currentColor" fillOpacity="0.4" stroke="currentColor" strokeWidth="1.8" />
+          <polygon points="8,18 13,22 8,26 4,22" fill="currentColor" fillOpacity="0.35" stroke="currentColor" strokeWidth="1.8" />
+          <polygon points="24,18 28,22 24,26 19,22" fill="currentColor" fillOpacity="0.35" stroke="currentColor" strokeWidth="1.8" />
+          <circle cx="16" cy="10" r="1.8" fill="currentColor" />
+          <circle cx="8.5" cy="22" r="1.6" fill="currentColor" />
+          <circle cx="23.5" cy="22" r="1.6" fill="currentColor" />
+        </svg>
+      );
+    case 'cometRain':
+      return (
+        <svg viewBox="0 0 32 32" className={className} fill="none">
+          <path d="M27 4L14 17" stroke="currentColor" strokeWidth="4.2" strokeLinecap="round" opacity="0.55" />
+          <path d="M26 5L14 17" stroke="#E0F2FE" strokeWidth="1.8" strokeLinecap="round" />
+          <circle cx="12" cy="20" r="6.2" fill="currentColor" fillOpacity="0.38" stroke="#E0F2FE" strokeWidth="2" />
+          <path d="M18 19L24 25M20 27L23 23" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" opacity="0.7" />
+        </svg>
+      );
     case 'plasmaStorm':
       return (
         <svg viewBox="0 0 32 32" className={className} fill="none">
@@ -364,6 +414,21 @@ export function ShopIcon({ id, className = 'w-6 h-6' }: { id: ShopUpgradeId; cla
           <circle cx="10" cy="13" r="6" stroke="currentColor" strokeWidth="2" fill="currentColor" fillOpacity="0.2" />
           <circle cx="15" cy="9" r="5" stroke="currentColor" strokeWidth="2" fill="currentColor" fillOpacity="0.3" />
           <path d="M15 6.8V11.2M13.2 9H16.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      );
+    case 'xpBoost':
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none">
+          <polygon
+            points="12,2.5 19.5,12 12,21.5 4.5,12"
+            fill="currentColor"
+            fillOpacity="0.26"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <polygon points="12,7 15.5,12 12,17 8.5,12" fill="#E9D5FF" />
+          <path d="M19.5 5.5L20.5 7.5L22.5 8.5L20.5 9.5L19.5 11.5L18.5 9.5L16.5 8.5L18.5 7.5L19.5 5.5Z" fill="#FDE047" />
         </svg>
       );
   }

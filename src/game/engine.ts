@@ -66,6 +66,16 @@ const BOSS_NAMES = [
   'INFERNOX SUPREMO',
   'GLACIAL REX',
   'COROA ÔMEGA',
+  'IMPERATRIZ SOLAR',
+  'LEVIATÃ ABISSAL',
+  'TITÃ DA TEMPESTADE',
+  'XOGUM ESCARLATE',
+  'SERAFIM DE CRISTAL II',
+  'SENHOR DE FERRO',
+  'FEITICEIRA NEBULA',
+  'MONARCA GÉLIDO',
+  'DEUS DO CAOS',
+  'NÚCLEO ETERNO',
 ];
 const BOSS_ARCHETYPES: BossArchetype[] = [
   'omega',
@@ -88,6 +98,16 @@ const BOSS_ARCHETYPES: BossArchetype[] = [
   'infernox',
   'glacialrex',
   'omegacrown',
+  'solarempress',
+  'abyssleviathan',
+  'stormtitan',
+  'crimsonshogun',
+  'crystalseraph',
+  'ironoverlord',
+  'nebulawitch',
+  'frostmonarch',
+  'chaosgod',
+  'eternitycore',
 ];
 const BOSS_COLORS: Record<BossArchetype, { primary: string; core: string }> = {
   omega: { primary: '#F43F5E', core: '#FACC15' },
@@ -110,6 +130,16 @@ const BOSS_COLORS: Record<BossArchetype, { primary: string; core: string }> = {
   infernox: { primary: '#EF4444', core: '#FACC15' },
   glacialrex: { primary: '#22D3EE', core: '#ECFEFF' },
   omegacrown: { primary: '#F472B6', core: '#38BDF8' },
+  solarempress: { primary: '#FB923C', core: '#FEF08A' },
+  abyssleviathan: { primary: '#3B82F6', core: '#22D3EE' },
+  stormtitan: { primary: '#EAB308', core: '#38BDF8' },
+  crimsonshogun: { primary: '#DC2626', core: '#FECACA' },
+  crystalseraph: { primary: '#67E8F9', core: '#F5D0FE' },
+  ironoverlord: { primary: '#94A3B8', core: '#F97316' },
+  nebulawitch: { primary: '#D946EF', core: '#A78BFA' },
+  frostmonarch: { primary: '#0EA5E9', core: '#E0F2FE' },
+  chaosgod: { primary: '#F43F5E', core: '#A855F7' },
+  eternitycore: { primary: '#FDE047', core: '#22D3EE' },
 };
 const MINIBOSS_ARCHETYPES: MiniBossArchetype[] = [
   'executor',
@@ -129,6 +159,16 @@ const MINIBOSS_ARCHETYPES: MiniBossArchetype[] = [
   'neonsamura',
   'cryoarchon',
   'thunderlord',
+  'bloodreaper',
+  'starforge',
+  'voidmatriarch',
+  'ironbehemoth',
+  'plasmaphoenix',
+  'frostvalkyrie',
+  'stormshaman',
+  'prismqueen',
+  'cyberphantom',
+  'chaosjester',
 ];
 const MINIBOSS_META: Record<MiniBossArchetype, { name: string; primary: string; core: string }> = {
   executor: { name: 'CEIFADOR RUBRO', primary: '#F43F5E', core: '#FECDD3' },
@@ -148,6 +188,16 @@ const MINIBOSS_META: Record<MiniBossArchetype, { name: string; primary: string; 
   neonsamura: { name: 'SAMURAI NEON', primary: '#EC4899', core: '#FBCFE8' },
   cryoarchon: { name: 'ARCONTE GLACIAL', primary: '#67E8F9', core: '#ECFEFF' },
   thunderlord: { name: 'LORDE TROVÃO', primary: '#FDE047', core: '#E0F2FE' },
+  bloodreaper: { name: 'CEIFADOR DE SANGUE', primary: '#BE123C', core: '#FDA4AF' },
+  starforge: { name: 'FORJA ESTELAR', primary: '#F59E0B', core: '#FEF9C3' },
+  voidmatriarch: { name: 'MATRIARCA DO VAZIO', primary: '#7E22CE', core: '#E9D5FF' },
+  ironbehemoth: { name: 'BEEMOTE DE FERRO', primary: '#94A3B8', core: '#FDE047' },
+  plasmaphoenix: { name: 'FÊNIX DE PLASMA', primary: '#FB7185', core: '#FDE047' },
+  frostvalkyrie: { name: 'VALQUÍRIA GÉLIDA', primary: '#38BDF8', core: '#E0F2FE' },
+  stormshaman: { name: 'XAMÃ DA TORMENTA', primary: '#2DD4BF', core: '#CCFBF1' },
+  prismqueen: { name: 'RAINHA PRISMA', primary: '#E879F9', core: '#22D3EE' },
+  cyberphantom: { name: 'FANTASMA CIBER', primary: '#84CC16', core: '#ECFCCB' },
+  chaosjester: { name: 'BOBO DO CAOS', primary: '#F43F5E', core: '#38BDF8' },
 };
 
 function getWaveRangedTarget(wave: number): number {
@@ -187,7 +237,12 @@ function isRangedAttacker(kind: EnemyEntity['kind']): boolean {
     kind === 'pyroknight' ||
     kind === 'voidoracle' ||
     kind === 'crystalviper' ||
-    kind === 'ionwarden'
+    kind === 'ionwarden' ||
+    kind === 'photonlancer' ||
+    kind === 'venomhydra' ||
+    kind === 'quakebeetle' ||
+    kind === 'astralwisp' ||
+    kind === 'obsidianfang'
   );
 }
 
@@ -372,6 +427,11 @@ export class NeonSwarmEngine {
       meteorCooldown: 0,
       prismCooldown: 0,
       pulseCooldown: 0,
+      shurikenCooldown: 0,
+      laserRingCooldown: 0,
+      homingArcCooldown: 0,
+      nanoBeesCooldown: 0,
+      cometRainCooldown: 0,
       sawAngle: 0,
       droneAngle: 0,
       shieldCharges: 0,
@@ -408,6 +468,11 @@ export class NeonSwarmEngine {
         meteor: 0,
         prism: 0,
         pulse: 0,
+        shuriken: 0,
+        laserRing: 0,
+        homingArc: 0,
+        nanoBees: 0,
+        cometRain: 0,
         plasmaStorm: 0,
       },
       evolved: false,
@@ -1225,6 +1290,16 @@ export class NeonSwarmEngine {
     return 1 + this.save.upgrades.greed * 0.15;
   }
 
+  private getXpMult(): number {
+    return 1 + this.save.upgrades.xpBoost * 0.18;
+  }
+
+  private magnetizeAllPickups(): void {
+    for (const pk of this.pickups) {
+      if (pk.kind !== 'chest') pk.magnetized = true;
+    }
+  }
+
   private getComboMult(): number {
     if (this.combo >= 40) return 4;
     if (this.combo >= 25) return 3;
@@ -1408,9 +1483,9 @@ export class NeonSwarmEngine {
     this.waveTimer += dt;
     const wp = this.getWaveProgressState();
 
-    // From Wave 2+ on non-boss waves, reserve 1 of the wave's enemy slots for the mandatory Mini-Boss
+    // From Wave 17+ on non-boss waves, reserve 1 of the wave's enemy slots for the mandatory Mini-Boss
     if (
-      this.wave >= 2 &&
+      this.wave >= 17 &&
       !this.isBossWave &&
       !hasActiveBoss &&
       !this.waveMiniBossSpawned &&
@@ -1605,8 +1680,8 @@ export class NeonSwarmEngine {
     const wave = this.wave;
     const wp = this.getWaveProgressState();
 
-    // Reserve 1 slot for the Mini-Boss on non-boss waves >= 2 if it hasn't spawned yet
-    const reserveMiniBoss = wave >= 2 && !this.isBossWave && !hasActiveBoss && !this.waveMiniBossSpawned ? 1 : 0;
+    // Reserve 1 slot for the Mini-Boss on non-boss waves >= 17 if it hasn't spawned yet
+    const reserveMiniBoss = wave >= 17 && !this.isBossWave && !hasActiveBoss && !this.waveMiniBossSpawned ? 1 : 0;
     const spawnableNow = Math.max(0, wp.pendingRanged - reserveMiniBoss);
     if (spawnableNow <= 0) return; // NEVER spawn extra enemies beyond the wave total!
 
@@ -1643,6 +1718,8 @@ export class NeonSwarmEngine {
         'miragearcher',
         'chronoarcher',
         'pyroknight',
+        'photonlancer',
+        'venomhydra',
       ];
       if (wave >= 2) {
         rangedPool.push(
@@ -1656,11 +1733,13 @@ export class NeonSwarmEngine {
           'voltstriker',
           'starweaver',
           'voidoracle',
-          'crystalviper'
+          'crystalviper',
+          'quakebeetle',
+          'astralwisp'
         );
       }
       if (wave >= 3) {
-        rangedPool.push('laserdrone', 'juggernaut', 'artillery', 'pulsar', 'tempest', 'gravityorb', 'ionwarden');
+        rangedPool.push('laserdrone', 'juggernaut', 'artillery', 'pulsar', 'tempest', 'gravityorb', 'ionwarden', 'obsidianfang');
       }
 
       if (wave === 1 || roll < (hasActiveBoss ? 0.65 : 0.78)) {
@@ -1692,7 +1771,11 @@ export class NeonSwarmEngine {
 
   private spawnEnemyAt(kind: EnemyEntity['kind'], x: number, y: number): void {
     const w = this.wave;
-    const scaleHp = 4.8 * (1 + (w - 1) * 0.72);
+    // Waves 1-30 keep enemy HP very low so reaching Wave 31 feels fast and fun!
+    const scaleHp =
+      w < 31
+        ? 0.25 * (1 + (w - 1) * 0.08)
+        : 4.8 * (1 + (w - 1) * 0.72);
     const scaleDmg = 1.85 * (1 + (w - 1) * 0.16);
 
     let radius = 14;
@@ -2001,6 +2084,51 @@ export class NeonSwarmEngine {
       coinValue = 28;
       color = '#FACC15';
       coreColor = '#FEF9C3';
+    } else if (kind === 'photonlancer') {
+      radius = 15.5;
+      hp = 320 * scaleHp;
+      speed = 132 + Math.min(36, w * 3.5);
+      damage = 24 * scaleDmg;
+      xpValue = 58;
+      coinValue = 22;
+      color = '#38BDF8';
+      coreColor = '#F0F9FF';
+    } else if (kind === 'venomhydra') {
+      radius = 17.5;
+      hp = 385 * scaleHp;
+      speed = 114 + Math.min(28, w * 2.8);
+      damage = 22 * scaleDmg;
+      xpValue = 62;
+      coinValue = 23;
+      color = '#4ADE80';
+      coreColor = '#DCFCE7';
+    } else if (kind === 'quakebeetle') {
+      radius = 20;
+      hp = 580 * scaleHp;
+      speed = 86 + Math.min(20, w * 2.0);
+      damage = 30 * scaleDmg;
+      xpValue = 76;
+      coinValue = 30;
+      color = '#F59E0B';
+      coreColor = '#FEF3C7';
+    } else if (kind === 'astralwisp') {
+      radius = 14.5;
+      hp = 295 * scaleHp;
+      speed = 142 + Math.min(38, w * 3.6);
+      damage = 21 * scaleDmg;
+      xpValue = 60;
+      coinValue = 24;
+      color = '#C084FC';
+      coreColor = '#F5D0FE';
+    } else if (kind === 'obsidianfang') {
+      radius = 16.5;
+      hp = 445 * scaleHp;
+      speed = 138 + Math.min(38, w * 3.5);
+      damage = 29 * scaleDmg;
+      xpValue = 72;
+      coinValue = 28;
+      color = '#E11D48';
+      coreColor = '#FECDD3';
     } else if (kind === 'dasher') {
       radius = 13.5;
       hp = 150 * scaleHp;
@@ -2045,7 +2173,7 @@ export class NeonSwarmEngine {
     const elitePowers: Array<'shield' | 'fury' | 'haste'> = ['shield', 'fury', 'haste'];
     const elitePower = isElite ? elitePowers[Math.floor(Math.random() * elitePowers.length)] : undefined;
     if (isElite) {
-      hp *= 3.0;
+      hp *= w < 31 ? 1.55 : 3.0;
       radius *= 1.22;
       damage *= 1.28;
       xpValue = Math.round(xpValue * 2.6);
@@ -2053,13 +2181,16 @@ export class NeonSwarmEngine {
       if (elitePower === 'haste') speed *= 1.25;
     }
 
-    // Every attacking enemy carries a massive energy shield!
+    // Waves 1-30 have ZERO shields on any enemy; shields activate starting Wave 31+!
+    const allowShields = w >= 31;
     const hasHeavyShield = isRangedAttacker(kind) || kind === 'shielder';
-    const maxShield = hasHeavyShield
-      ? Math.round(hp * (isElite ? 2.1 : 1.8))
-      : kind === 'tank'
-        ? Math.round(hp * 1.0)
-        : 0;
+    const maxShield = allowShields
+      ? hasHeavyShield
+        ? Math.round(hp * (isElite ? 2.1 : 1.8))
+        : kind === 'tank'
+          ? Math.round(hp * 1.0)
+          : 0
+      : 0;
 
     this.enemies.push({
       id: this.nextId++,
@@ -2119,9 +2250,9 @@ export class NeonSwarmEngine {
     const x = this.clampArenaCoord(this.player.x + Math.cos(angle) * dist, 130);
     const y = this.clampArenaCoord(this.player.y + Math.sin(angle) * dist, 130);
 
-    // Ultra-tough multi-phase boss with colossal shield, merciless lethal damage & gigantic HP pool!
-    const maxHp = Math.round(185000 * Math.pow(2.35, tier - 1));
-    const maxShield = Math.round(maxHp * 2.8);
+    // Waves 1-30 bosses have ZERO shield; Wave 31+ bosses gain energy shields!
+    const maxHp = Math.round(6500 * Math.pow(1.48, tier - 1));
+    const maxShield = this.wave >= 31 ? Math.round(maxHp * 1.4) : 0;
     const boss: EnemyEntity = {
       id: this.nextId++,
       kind: 'boss',
@@ -2340,10 +2471,206 @@ export class NeonSwarmEngine {
         const radius = 165 + lv * 36;
         const nearby = this.enemies.some((e) => Math.hypot(e.x - p.x, e.y - p.y) <= radius + e.radius + 10);
         if (nearby || (lv >= 3 && this.bullets.some((b) => b.fromEnemy && Math.hypot(b.x - p.x, b.y - p.y) <= radius))) {
-          p.pulseCooldown = Math.max(2.1, 4.4 - lv * 0.44) * cdMult;
+          p.pulseCooldown = Math.max(1.5, 4.4 - lv * 0.25) * cdMult;
           this.fireSonicPulse(lv, radius);
         }
       }
+    }
+
+    // 15. Neon Shuriken (Shuriken Neon)
+    if (p.upgrades.shuriken > 0) {
+      p.shurikenCooldown -= dt;
+      if (p.shurikenCooldown <= 0 && nearest) {
+        const lv = p.upgrades.shuriken;
+        p.shurikenCooldown = Math.max(0.42, 1.38 - lv * 0.08) * cdMult;
+        this.fireShuriken(lv, nearest);
+      }
+    }
+
+    // 16. Laser Ring (Anel Laser)
+    if (p.upgrades.laserRing > 0) {
+      p.laserRingCooldown -= dt;
+      if (p.laserRingCooldown <= 0 && this.enemies.length > 0) {
+        const lv = p.upgrades.laserRing;
+        p.laserRingCooldown = Math.max(0.95, 2.75 - lv * 0.14) * cdMult;
+        this.fireLaserRing(lv);
+      }
+    }
+
+    // 17. Homing Arc Darts (Dardos Guiados)
+    if (p.upgrades.homingArc > 0) {
+      p.homingArcCooldown -= dt;
+      if (p.homingArcCooldown <= 0 && nearest) {
+        const lv = p.upgrades.homingArc;
+        p.homingArcCooldown = Math.max(0.36, 1.15 - lv * 0.07) * cdMult;
+        this.fireHomingArc(lv, nearest);
+      }
+    }
+
+    // 18. Nano Bees Swarm (Enxame Nano)
+    if (p.upgrades.nanoBees > 0) {
+      p.nanoBeesCooldown -= dt;
+      if (p.nanoBeesCooldown <= 0 && nearest) {
+        const lv = p.upgrades.nanoBees;
+        p.nanoBeesCooldown = Math.max(0.55, 1.65 - lv * 0.09) * cdMult;
+        this.fireNanoBees(lv, nearest);
+      }
+    }
+
+    // 19. Cosmic Comet Rain (Cometas Cósmicos)
+    if (p.upgrades.cometRain > 0) {
+      p.cometRainCooldown -= dt;
+      if (p.cometRainCooldown <= 0 && this.enemies.length > 0) {
+        const lv = p.upgrades.cometRain;
+        p.cometRainCooldown = Math.max(1.3, 3.2 - lv * 0.15) * cdMult;
+        this.fireCometRain(lv);
+      }
+    }
+  }
+
+  private fireShuriken(lv: number, nearest: EnemyEntity): void {
+    const p = this.player;
+    const baseAngle = Math.atan2(nearest.y - p.y, nearest.x - p.x);
+    const count = Math.min(10, 1 + Math.ceil(lv * 0.65));
+    const dmg = p.baseDamage * (1.15 + lv * 0.24) * this.getDamageMult();
+    for (let i = 0; i < count; i++) {
+      const off = (i - (count - 1) * 0.5) * 0.22;
+      const a = baseAngle + off;
+      this.bullets.push({
+        x: p.x + Math.cos(a) * 18,
+        y: p.y + Math.sin(a) * 18,
+        prevX: p.x,
+        prevY: p.y,
+        vx: Math.cos(a) * (580 + lv * 18),
+        vy: Math.sin(a) * (580 + lv * 18),
+        radius: 8 + Math.min(4, lv * 0.28),
+        damage: dmg,
+        life: 1.85,
+        maxLife: 1.85,
+        fromEnemy: false,
+        color: '#F472B6',
+        pierce: 2 + Math.floor(lv * 0.6),
+        hitIds: new Set<number>(),
+      });
+    }
+    this.sound.playChain();
+  }
+
+  private fireLaserRing(lv: number): void {
+    const p = this.player;
+    const beams = Math.min(12, 3 + Math.ceil(lv * 0.65));
+    const length = 210 + lv * 18;
+    const width = 10 + Math.min(12, lv * 0.8);
+    const dmg = p.baseDamage * (1.3 + lv * 0.3) * this.getDamageMult();
+    const spinOff = this.time * 1.4;
+    this.sound.playEmp();
+    this.addShockwave(p.x, p.y, 90 + lv * 6, '#06B6D4', 0.34, 4);
+    for (let k = 0; k < beams; k++) {
+      const a = spinOff + (k * Math.PI * 2) / beams;
+      const dx = Math.cos(a);
+      const dy = Math.sin(a);
+      this.lasers.push({
+        x1: p.x + dx * 16,
+        y1: p.y + dy * 16,
+        x2: p.x + dx * length,
+        y2: p.y + dy * length,
+        angle: a,
+        life: 0.22,
+        maxLife: 0.22,
+        width,
+        color: k % 2 === 0 ? '#06B6D4' : '#67E8F9',
+      });
+      for (const e of this.enemies) {
+        if (e.hp <= 0) continue;
+        const proj = (e.x - p.x) * dx + (e.y - p.y) * dy;
+        const perp = Math.abs((e.x - p.x) * -dy + (e.y - p.y) * dx);
+        if (proj >= 0 && proj <= length + e.radius && perp <= width * 0.5 + e.radius) {
+          this.damageEnemy(e, dmg, '#67E8F9', lv >= 6, false);
+        }
+      }
+    }
+  }
+
+  private fireHomingArc(lv: number, nearest: EnemyEntity): void {
+    const p = this.player;
+    const baseAngle = Math.atan2(nearest.y - p.y, nearest.x - p.x);
+    const count = Math.min(10, 1 + Math.ceil(lv * 0.65));
+    const dmg = p.baseDamage * (0.95 + lv * 0.2) * this.getDamageMult();
+    for (let i = 0; i < count; i++) {
+      const side = i % 2 === 0 ? 1 : -1;
+      const spread = 0.35 + (i * 0.08);
+      const a = baseAngle + side * spread;
+      this.bullets.push({
+        x: p.x + Math.cos(a) * 16,
+        y: p.y + Math.sin(a) * 16,
+        prevX: p.x,
+        prevY: p.y,
+        vx: Math.cos(a) * (490 + lv * 16),
+        vy: Math.sin(a) * (490 + lv * 16),
+        radius: 5.8,
+        damage: dmg,
+        life: 2.1,
+        maxLife: 2.1,
+        fromEnemy: false,
+        color: '#C084FC',
+        pierce: 1 + Math.floor(lv / 4),
+        hitIds: new Set<number>(),
+        homing: true,
+        homingTimer: 2.0,
+        curveRate: 6.2 + lv * 0.25,
+      });
+    }
+    this.sound.playChain();
+  }
+
+  private fireNanoBees(lv: number, nearest: EnemyEntity): void {
+    const p = this.player;
+    const baseAngle = Math.atan2(nearest.y - p.y, nearest.x - p.x);
+    const count = Math.min(12, 1 + Math.ceil(lv * 0.72));
+    const dmg = p.baseDamage * (0.85 + lv * 0.22) * this.getDamageMult();
+    for (let i = 0; i < count; i++) {
+      const a = baseAngle + (Math.random() - 0.5) * 1.4;
+      this.bullets.push({
+        x: p.x + Math.cos(a) * 18,
+        y: p.y + Math.sin(a) * 18,
+        prevX: p.x,
+        prevY: p.y,
+        vx: Math.cos(a) * (430 + lv * 18),
+        vy: Math.sin(a) * (430 + lv * 18),
+        radius: 5.2,
+        damage: dmg,
+        life: 2.6,
+        maxLife: 2.6,
+        fromEnemy: false,
+        color: '#4ADE80',
+        pierce: 1 + Math.floor(lv / 3),
+        hitIds: new Set<number>(),
+        homing: true,
+        homingTimer: 2.5,
+        curveRate: 7.5 + lv * 0.25,
+      });
+    }
+  }
+
+  private fireCometRain(lv: number): void {
+    const p = this.player;
+    const count = Math.min(9, 1 + Math.floor(lv * 0.55));
+    const dmg = p.baseDamage * (1.9 + lv * 0.42) * this.getDamageMult();
+    for (let i = 0; i < count; i++) {
+      const target = this.enemies[Math.floor(Math.random() * this.enemies.length)];
+      const tx = target ? target.x + (Math.random() - 0.5) * 55 : p.x + (Math.random() - 0.5) * 260;
+      const ty = target ? target.y + (Math.random() - 0.5) * 55 : p.y + (Math.random() - 0.5) * 260;
+      this.meteors.push({
+        id: this.nextId++,
+        x: this.clampArenaCoord(tx, 75),
+        y: this.clampArenaCoord(ty, 75),
+        targetRadius: 78 + lv * 8,
+        timer: 0.48 + i * 0.12,
+        duration: 0.48 + i * 0.12,
+        damage: dmg,
+        fromEnemy: false,
+        color: '#818CF8',
+      });
     }
   }
 
@@ -2521,8 +2848,8 @@ export class NeonSwarmEngine {
     const x = this.clampArenaCoord(this.player.x + Math.cos(angle) * dist, 110);
     const y = this.clampArenaCoord(this.player.y + Math.sin(angle) * dist, 110);
     const w = this.wave;
-    const maxHp = Math.round((32000 + w * 11500) * (1 + Math.max(0, w - 3) * 0.45));
-    const maxShield = Math.round(maxHp * 2.15);
+    const maxHp = Math.round(1200 + w * 260);
+    const maxShield = w >= 31 ? Math.round(maxHp * 1.15) : 0;
 
     this.enemies.push({
       id: this.nextId++,
@@ -4378,6 +4705,75 @@ export class NeonSwarmEngine {
             });
           }
         }
+      } else if (e.kind === 'photonlancer') {
+        // Cyan-white precision lance sniper firing twin fast photon bolts
+        const desired = 285;
+        if (dist > desired + 40) { e.vx = dirX * moveSpeed * 0.9; e.vy = dirY * moveSpeed * 0.9; }
+        else if (dist < desired - 40) { e.vx = -dirX * moveSpeed * 0.7; e.vy = -dirY * moveSpeed * 0.7; }
+        else { e.vx = -dirY * moveSpeed * 0.65; e.vy = dirX * moveSpeed * 0.65; }
+        e.shootTimer -= dt * slowFactor * atkRateMult;
+        if (e.shootTimer <= 0 && dist < 600) {
+          e.shootTimer = 2.0 + Math.random() * 0.7;
+          for (const off of [-0.07, 0.07]) {
+            this.fireEnemyBullet(e.x, e.y, e.angle + off, 420, e.damage * 0.8, '#38BDF8', 6.4);
+          }
+        }
+      } else if (e.kind === 'venomhydra') {
+        // Emerald-lime hydra firing 3 curving toxic fangs
+        e.vx = dirX * moveSpeed * 0.78;
+        e.vy = dirY * moveSpeed * 0.78;
+        e.shootTimer -= dt * slowFactor * atkRateMult;
+        if (e.shootTimer <= 0 && dist < 500) {
+          e.shootTimer = 2.25 + Math.random() * 0.7;
+          for (const off of [-0.28, 0, 0.28]) {
+            this.bullets.push({
+              x: e.x, y: e.y, prevX: e.x, prevY: e.y,
+              vx: Math.cos(e.angle + off) * 280, vy: Math.sin(e.angle + off) * 280,
+              radius: 6.2, damage: e.damage * 0.72, life: 2.3, maxLife: 2.3,
+              fromEnemy: true, color: '#4ADE80', pierce: 1, curveRate: off * 2.1, hitIds: new Set<number>(),
+            });
+          }
+        }
+      } else if (e.kind === 'quakebeetle') {
+        // Amber armored beetle dropping seismic telegraph circles
+        e.vx = dirX * moveSpeed * 0.62;
+        e.vy = dirY * moveSpeed * 0.62;
+        e.shootTimer -= dt * slowFactor * atkRateMult;
+        if (e.shootTimer <= 0 && dist < 480) {
+          e.shootTimer = 2.9 + Math.random() * 0.75;
+          this.telegraphs.push({
+            id: this.nextId++, kind: 'circle',
+            x: this.clampArenaCoord(p.x + (Math.random() - 0.5) * 60, 80),
+            y: this.clampArenaCoord(p.y + (Math.random() - 0.5) * 60, 80),
+            radius: 66, angle: 0, length: 0, width: 0, timer: 0.9, duration: 0.9,
+            damage: e.damage * 0.85, color: '#F59E0B', detonated: false,
+          });
+        }
+      } else if (e.kind === 'astralwisp') {
+        // Violet-gold wisp firing spiraling star pairs while orbiting player
+        e.vx = -dirY * moveSpeed * 0.85 + dirX * (dist > 260 ? moveSpeed * 0.5 : -moveSpeed * 0.35);
+        e.vy = dirX * moveSpeed * 0.85 + dirY * (dist > 260 ? moveSpeed * 0.5 : -moveSpeed * 0.35);
+        e.shootTimer -= dt * slowFactor * atkRateMult;
+        if (e.shootTimer <= 0 && dist < 520) {
+          e.shootTimer = 1.85 + Math.random() * 0.65;
+          const cnt = e.elite ? 6 : 4;
+          for (let k = 0; k < cnt; k++) {
+            this.fireEnemyBullet(e.x, e.y, e.spin + (k * Math.PI * 2) / cnt, 275, e.damage * 0.7, '#C084FC', 6.5);
+          }
+        }
+      } else if (e.kind === 'obsidianfang') {
+        // Crimson-obsidian hunter firing cross-slash fan + lunge
+        e.vx = dirX * moveSpeed * 0.95;
+        e.vy = dirY * moveSpeed * 0.95;
+        e.shootTimer -= dt * slowFactor * atkRateMult;
+        if (e.shootTimer <= 0 && dist < 490) {
+          e.shootTimer = 2.15 + Math.random() * 0.7;
+          for (const off of [-0.36, -0.18, 0, 0.18, 0.36]) {
+            this.fireEnemyBullet(e.x, e.y, e.angle + off, 330, e.damage * 0.68, '#E11D48', 6.0);
+          }
+          e.vx += dirX * 190;
+          e.vy += dirY * 190;
+        }
       } else if (e.kind === 'miniboss') {
         this.updateMiniBossBehavior(e, dirX, dirY, dist, moveSpeed, dt);
       } else if (e.kind === 'dasher') {
@@ -4969,6 +5365,74 @@ export class NeonSwarmEngine {
           const isFast = k % 4 === 0;
           this.fireEnemyBullet(mb.x, mb.y, mb.angle + (k * Math.PI * 2) / 16, isFast ? 390 : 240, mb.damage * 0.68, '#FDE047', isFast ? 8 : 6.5);
         }
+      }
+    } else if (arch === 'bloodreaper') {
+      mb.miniBossAttackTimer = 1.95;
+      if (pat === 0) {
+        mb.miniBossDashDirX = dirX; mb.miniBossDashDirY = dirY; mb.miniBossDashActive = 0.4;
+        for (const off of [-0.32, -0.16, 0, 0.16, 0.32]) this.fireEnemyBullet(mb.x, mb.y, mb.angle + off, 360, mb.damage * 0.72, '#BE123C', 8);
+      } else {
+        for (let k = 0; k < 14; k++) this.fireEnemyBullet(mb.x, mb.y, mb.spin + (k * Math.PI * 2) / 14, 270, mb.damage * 0.68, '#FDA4AF', 7);
+      }
+    } else if (arch === 'starforge') {
+      mb.miniBossAttackTimer = 2.1;
+      if (pat === 0) {
+        for (let k = 0; k < 3; k++) {
+          const a = (k * Math.PI * 2) / 3 + mb.spin;
+          this.telegraphs.push({ id: this.nextId++, kind: 'circle', x: this.clampArenaCoord(p.x + Math.cos(a) * 110, 90), y: this.clampArenaCoord(p.y + Math.sin(a) * 110, 90), radius: 74, angle: 0, length: 0, width: 0, timer: 0.85, duration: 0.85, damage: mb.damage * 0.8, color: '#F59E0B', detonated: false });
+        }
+      } else {
+        for (let k = 0; k < 12; k++) this.fireEnemyBullet(mb.x, mb.y, (k * Math.PI * 2) / 12 + mb.angle, 300, mb.damage * 0.7, '#FEF08A', 8);
+      }
+    } else if (arch === 'voidmatriarch') {
+      mb.miniBossAttackTimer = 2.2;
+      if (pat === 0) {
+        this.hazardWells.push({ id: this.nextId++, kind: 'gravity', x: this.clampArenaCoord(p.x + (Math.random() - 0.5) * 90, 100), y: this.clampArenaCoord(p.y + (Math.random() - 0.5) * 90, 100), radius: 105, life: 3.4, maxLife: 3.4, tickTimer: 0.5, damage: mb.damage * 0.58, color: '#7E22CE' });
+      } else {
+        for (let k = 0; k < 14; k++) this.fireEnemyBullet(mb.x, mb.y, mb.angle + (k * Math.PI * 2) / 14, 255, mb.damage * 0.66, '#E9D5FF', 7.5);
+      }
+    } else if (arch === 'ironbehemoth') {
+      mb.miniBossAttackTimer = 2.15;
+      if (pat === 0) {
+        this.telegraphs.push({ id: this.nextId++, kind: 'circle', x: mb.x, y: mb.y, radius: 145, angle: 0, length: 0, width: 0, timer: 0.78, duration: 0.78, damage: mb.damage * 0.9, color: '#94A3B8', detonated: false });
+      } else {
+        for (let k = 0; k < 8; k++) this.fireEnemyBullet(mb.x, mb.y, mb.angle + (k * Math.PI * 2) / 8, 340, mb.damage * 0.74, '#FDE047', 9);
+      }
+    } else if (arch === 'plasmaphoenix') {
+      mb.miniBossAttackTimer = 1.9;
+      for (let k = 0; k < (pat === 0 ? 10 : 16); k++) {
+        this.fireEnemyBullet(mb.x, mb.y, mb.angle + (k * Math.PI * 2) / (pat === 0 ? 10 : 16), pat === 0 ? 350 : 250, mb.damage * 0.68, k % 2 === 0 ? '#FB7185' : '#FDE047', 7.5);
+      }
+    } else if (arch === 'frostvalkyrie') {
+      mb.miniBossAttackTimer = 2.0;
+      if (pat === 0) {
+        for (const off of [-0.3, 0, 0.3]) this.telegraphs.push({ id: this.nextId++, kind: 'line', x: mb.x, y: mb.y, radius: 0, angle: mb.angle + off, length: 680, width: 28, timer: 0.72, duration: 0.72, damage: mb.damage * 0.82, color: '#38BDF8', detonated: false });
+      } else {
+        for (let k = 0; k < 12; k++) this.fireEnemyBullet(mb.x, mb.y, (k * Math.PI * 2) / 12, 285, mb.damage * 0.68, '#E0F2FE', 7.5);
+      }
+    } else if (arch === 'stormshaman') {
+      mb.miniBossAttackTimer = 2.1;
+      if (pat === 0) {
+        this.hazardWells.push({ id: this.nextId++, kind: 'tesla', x: this.clampArenaCoord(p.x, 100), y: this.clampArenaCoord(p.y, 100), radius: 96, life: 3.3, maxLife: 3.3, tickTimer: 0.52, damage: mb.damage * 0.6, color: '#2DD4BF' });
+      } else {
+        for (let k = 0; k < 10; k++) this.bullets.push({ x: mb.x, y: mb.y, prevX: mb.x, prevY: mb.y, vx: Math.cos(mb.angle + k * 0.628) * 260, vy: Math.sin(mb.angle + k * 0.628) * 260, radius: 7, damage: mb.damage * 0.68, life: 2.8, maxLife: 2.8, fromEnemy: true, color: '#2DD4BF', pierce: 1, curveRate: 1.5, hitIds: new Set<number>() });
+      }
+    } else if (arch === 'prismqueen') {
+      mb.miniBossAttackTimer = 2.15;
+      if (pat === 0) {
+        this.hazardWells.push({ id: this.nextId++, kind: 'prismBeacon', x: this.clampArenaCoord(p.x + (Math.random() - 0.5) * 140, 100), y: this.clampArenaCoord(p.y + (Math.random() - 0.5) * 140, 100), radius: 85, life: 3.5, maxLife: 3.5, tickTimer: 0.6, damage: mb.damage * 0.6, color: '#E879F9' });
+      } else {
+        for (let k = 0; k < 12; k++) this.fireEnemyBullet(mb.x, mb.y, mb.spin + (k * Math.PI * 2) / 12, 315, mb.damage * 0.66, k % 2 === 0 ? '#E879F9' : '#22D3EE', 7.5);
+      }
+    } else if (arch === 'cyberphantom') {
+      mb.miniBossAttackTimer = 1.85;
+      mb.miniBossDashDirX = dirX; mb.miniBossDashDirY = dirY; mb.miniBossDashActive = 0.36;
+      for (const off of [-0.4, -0.2, 0, 0.2, 0.4]) this.fireEnemyBullet(mb.x, mb.y, mb.angle + off, 385, mb.damage * 0.72, '#84CC16', 7.5);
+    } else if (arch === 'chaosjester') {
+      mb.miniBossAttackTimer = 1.75;
+      for (let k = 0; k < 14; k++) {
+        const spd = 210 + (k % 3) * 85;
+        this.fireEnemyBullet(mb.x, mb.y, mb.spin + (k * Math.PI * 2) / 14, spd, mb.damage * 0.64, k % 2 === 0 ? '#F43F5E' : '#38BDF8', 7);
       }
     } else {
       // CAVALEIRO ASTRAL: Golden-blue telegraphed lance beams + radial star burst
@@ -6173,6 +6637,76 @@ export class NeonSwarmEngine {
           });
         }
       }
+    } else if (arch === 'solarempress') {
+      if (pattern === 0) {
+        for (let k = 0; k < 20; k++) this.fireEnemyBullet(boss.x, boss.y, boss.spin + (k * Math.PI * 2) / 20, 310, boss.damage * 0.7, '#FB923C', 8.5);
+      } else if (pattern === 1) {
+        for (let k = 0; k < 4; k++) this.telegraphs.push({ id: this.nextId++, kind: 'line', x: boss.x, y: boss.y, radius: 0, angle: boss.angle + (k * Math.PI) / 2, length: 940, width: 34, timer: 0.72, duration: 0.72, damage: boss.damage * 0.88, color: '#FEF08A', detonated: false });
+      } else {
+        for (let k = 0; k < 4; k++) this.meteors.push({ id: this.nextId++, x: this.clampArenaCoord(p.x + (Math.random() - 0.5) * 200, 90), y: this.clampArenaCoord(p.y + (Math.random() - 0.5) * 200, 90), targetRadius: 88, timer: 0.75 + k * 0.14, duration: 0.75 + k * 0.14, damage: boss.damage * 0.84, fromEnemy: true, color: '#FB923C' });
+      }
+    } else if (arch === 'abyssleviathan') {
+      if (pattern === 0) {
+        this.hazardWells.push({ id: this.nextId++, kind: 'gravity', x: this.clampArenaCoord(p.x, 100), y: this.clampArenaCoord(p.y, 100), radius: 135, life: 4.2, maxLife: 4.2, tickTimer: 0.5, damage: boss.damage * 0.65, color: '#3B82F6' });
+      } else {
+        for (let k = 0; k < 18; k++) this.bullets.push({ x: boss.x, y: boss.y, prevX: boss.x, prevY: boss.y, vx: Math.cos(boss.spin + k * 0.349) * 260, vy: Math.sin(boss.spin + k * 0.349) * 260, radius: 8, damage: boss.damage * 0.68, life: 3.1, maxLife: 3.1, fromEnemy: true, color: '#22D3EE', pierce: 1, curveRate: k % 2 === 0 ? 1.2 : -1.2, hitIds: new Set<number>() });
+      }
+    } else if (arch === 'stormtitan') {
+      if (pattern === 0) {
+        for (const side of [-1, 1]) this.hazardWells.push({ id: this.nextId++, kind: 'tesla', x: this.clampArenaCoord(p.x + side * 140, 100), y: this.clampArenaCoord(p.y, 100), radius: 105, life: 3.8, maxLife: 3.8, tickTimer: 0.48, damage: boss.damage * 0.64, color: '#EAB308' });
+      } else {
+        for (let k = 0; k < 22; k++) this.fireEnemyBullet(boss.x, boss.y, boss.angle + (k * Math.PI * 2) / 22, k % 2 === 0 ? 380 : 240, boss.damage * 0.68, '#38BDF8', 8);
+      }
+    } else if (arch === 'crimsonshogun') {
+      if (pattern === 0) {
+        boss.bossDashDirX = dirX; boss.bossDashDirY = dirY; boss.bossDashActive = 0.48;
+        for (let k = -3; k <= 3; k++) this.fireEnemyBullet(boss.x, boss.y, boss.angle + k * 0.14, 410, boss.damage * 0.74, '#DC2626', 8.5);
+      } else {
+        for (let k = 0; k < 4; k++) this.telegraphs.push({ id: this.nextId++, kind: 'line', x: boss.x, y: boss.y, radius: 0, angle: boss.angle + (k * Math.PI) / 4, length: 900, width: 30, timer: 0.68, duration: 0.68, damage: boss.damage * 0.86, color: '#FECACA', detonated: false });
+      }
+    } else if (arch === 'crystalseraph') {
+      if (pattern === 0) {
+        this.hazardWells.push({ id: this.nextId++, kind: 'prismBeacon', x: this.clampArenaCoord(p.x + (Math.random() - 0.5) * 160, 100), y: this.clampArenaCoord(p.y + (Math.random() - 0.5) * 160, 100), radius: 100, life: 4.0, maxLife: 4.0, tickTimer: 0.52, damage: boss.damage * 0.66, color: '#67E8F9' });
+      } else {
+        for (let k = 0; k < 18; k++) this.fireEnemyBullet(boss.x, boss.y, boss.spin + (k * Math.PI * 2) / 18, 325, boss.damage * 0.68, k % 2 === 0 ? '#67E8F9' : '#F5D0FE', 8);
+      }
+    } else if (arch === 'ironoverlord') {
+      if (pattern === 0) {
+        this.telegraphs.push({ id: this.nextId++, kind: 'circle', x: boss.x, y: boss.y, radius: 195, angle: 0, length: 0, width: 0, timer: 0.75, duration: 0.75, damage: boss.damage * 0.94, color: '#F97316', detonated: false });
+      } else {
+        for (let k = 0; k < 16; k++) this.fireEnemyBullet(boss.x, boss.y, boss.angle + (k * Math.PI * 2) / 16, 355, boss.damage * 0.74, '#94A3B8', 9.5);
+      }
+    } else if (arch === 'nebulawitch') {
+      if (pattern === 0) {
+        for (let k = 0; k < 2; k++) this.hazardWells.push({ id: this.nextId++, kind: 'gravity', x: this.clampArenaCoord(p.x + (k === 0 ? -150 : 150), 100), y: this.clampArenaCoord(p.y, 100), radius: 110, life: 3.9, maxLife: 3.9, tickTimer: 0.52, damage: boss.damage * 0.62, color: '#D946EF' });
+      } else {
+        for (let k = 0; k < 20; k++) this.bullets.push({ x: boss.x, y: boss.y, prevX: boss.x, prevY: boss.y, vx: Math.cos(boss.spin + k * 0.314) * 285, vy: Math.sin(boss.spin + k * 0.314) * 285, radius: 7.5, damage: boss.damage * 0.66, life: 2.9, maxLife: 2.9, fromEnemy: true, color: '#D946EF', pierce: 1, curveRate: 1.35, hitIds: new Set<number>() });
+      }
+    } else if (arch === 'frostmonarch') {
+      if (pattern === 0) {
+        for (let k = 0; k < 5; k++) this.telegraphs.push({ id: this.nextId++, kind: 'circle', x: this.clampArenaCoord(p.x + (Math.random() - 0.5) * 240, 90), y: this.clampArenaCoord(p.y + (Math.random() - 0.5) * 240, 90), radius: 82, angle: 0, length: 0, width: 0, timer: 0.78, duration: 0.78, damage: boss.damage * 0.85, color: '#0EA5E9', detonated: false });
+      } else {
+        for (let k = 0; k < 24; k++) this.fireEnemyBullet(boss.x, boss.y, boss.spin + (k * Math.PI * 2) / 24, 275, boss.damage * 0.66, '#E0F2FE', 8);
+      }
+    } else if (arch === 'chaosgod') {
+      if (pattern === 0) {
+        for (let k = 0; k < 24; k++) this.fireEnemyBullet(boss.x, boss.y, boss.spin + (k * Math.PI * 2) / 24, 210 + (k % 3) * 80, boss.damage * 0.7, k % 2 === 0 ? '#F43F5E' : '#A855F7', 8);
+      } else if (pattern === 1) {
+        for (let k = 0; k < 5; k++) this.meteors.push({ id: this.nextId++, x: this.clampArenaCoord(p.x + (Math.random() - 0.5) * 250, 90), y: this.clampArenaCoord(p.y + (Math.random() - 0.5) * 250, 90), targetRadius: 84, timer: 0.7 + k * 0.12, duration: 0.7 + k * 0.12, damage: boss.damage * 0.82, fromEnemy: true, color: '#A855F7' });
+      } else {
+        boss.bossDashDirX = dirX; boss.bossDashDirY = dirY; boss.bossDashActive = 0.54;
+        this.addShockwave(boss.x, boss.y, 290, '#F43F5E', 0.45, 8);
+      }
+    } else if (arch === 'eternitycore') {
+      if (pattern === 0) {
+        for (let k = 0; k < 28; k++) this.fireEnemyBullet(boss.x, boss.y, boss.spin + (k * Math.PI * 2) / 28, k % 2 === 0 ? 375 : 235, boss.damage * 0.72, k % 2 === 0 ? '#FDE047' : '#22D3EE', 8.5);
+      } else if (pattern === 1) {
+        for (const side of [-1, 1]) this.hazardWells.push({ id: this.nextId++, kind: 'prismBeacon', x: this.clampArenaCoord(p.x + side * 165, 100), y: this.clampArenaCoord(p.y, 100), radius: 102, life: 4.1, maxLife: 4.1, tickTimer: 0.5, damage: boss.damage * 0.68, color: '#FDE047' });
+      } else if (pattern === 2) {
+        for (let k = 0; k < 6; k++) this.telegraphs.push({ id: this.nextId++, kind: 'line', x: boss.x, y: boss.y, radius: 0, angle: boss.angle + (k * Math.PI) / 3, length: 980, width: 32, timer: 0.68, duration: 0.68, damage: boss.damage * 0.9, color: '#22D3EE', detonated: false });
+      } else {
+        for (let k = 0; k < 5; k++) this.meteors.push({ id: this.nextId++, x: this.clampArenaCoord(p.x + (Math.random() - 0.5) * 260, 90), y: this.clampArenaCoord(p.y + (Math.random() - 0.5) * 260, 90), targetRadius: 90, timer: 0.68 + k * 0.12, duration: 0.68 + k * 0.12, damage: boss.damage * 0.85, fromEnemy: true, color: '#FDE047' });
+      }
     }
   }
 
@@ -6462,8 +6996,127 @@ export class NeonSwarmEngine {
   private killEnemy(e: EnemyEntity): void {
     this.kills += 1;
     this.combo += 1;
-    this.comboTimer = 3.8;
+    this.comboTimer = 4.2;
     this.addOverdriveCharge(e.kind === 'boss' ? 40 : e.elite ? 12 : 4.5);
+
+    // Addictive Kill-Streak Fever & Jackpot Milestones!
+    if (this.combo === 25) {
+      this.magnetizeAllPickups();
+      this.sound.playLevelUp();
+      this.addShockwave(this.player.x, this.player.y, 240, '#22D3EE', 0.52, 6);
+      this.addFloatingText(this.player.x, this.player.y - 42, 'FRENESI ×3! SUPER-ÍMÃ!', '#67E8F9', 18, true);
+      for (let i = 0; i < 4; i++) {
+        const a = (i * Math.PI) / 2;
+        this.pickups.push({
+          id: this.nextId++,
+          kind: 'xp',
+          tier: 3,
+          x: e.x,
+          y: e.y,
+          vx: Math.cos(a) * 120,
+          vy: Math.sin(a) * 120,
+          value: Math.round(28 * this.getXpMult()),
+          radius: 8.8,
+          color: '#E879F9',
+          bobPhase: Math.random() * Math.PI * 2,
+          magnetized: true,
+          life: 48,
+        });
+      }
+    } else if (this.combo === 50) {
+      this.magnetizeAllPickups();
+      this.sound.playChestPickup();
+      this.shakeMag = Math.max(this.shakeMag, 12);
+      this.addShockwave(this.player.x, this.player.y, 320, '#FACC15', 0.65, 8);
+      this.addRipple(this.player.x, this.player.y, 460, '#FACC15', 0.85);
+      this.player.hp = Math.min(this.player.maxHp, this.player.hp + 15);
+      this.addOverdriveCharge(25);
+      this.addFloatingText(this.player.x, this.player.y - 46, 'JACKPOT NEON! +15 HP!', '#FDE047', 21, true);
+      const jCoinVal = Math.round(14 * this.getCoinMult() * this.getGreedMult());
+      for (let i = 0; i < 5; i++) {
+        const a = Math.random() * Math.PI * 2;
+        this.pickups.push({
+          id: this.nextId++,
+          kind: 'coin',
+          tier: 3,
+          x: e.x,
+          y: e.y,
+          vx: Math.cos(a) * (100 + Math.random() * 110),
+          vy: Math.sin(a) * (100 + Math.random() * 110),
+          value: jCoinVal,
+          radius: 9.2,
+          color: '#FDE047',
+          bobPhase: Math.random() * Math.PI * 2,
+          magnetized: true,
+          life: 55,
+        });
+        this.pickups.push({
+          id: this.nextId++,
+          kind: 'xp',
+          tier: 3,
+          x: e.x,
+          y: e.y,
+          vx: Math.cos(a + 0.6) * (95 + Math.random() * 90),
+          vy: Math.sin(a + 0.6) * (95 + Math.random() * 90),
+          value: Math.round(32 * this.getXpMult()),
+          radius: 9,
+          color: '#C084FC',
+          bobPhase: Math.random() * Math.PI * 2,
+          magnetized: true,
+          life: 55,
+        });
+      }
+    } else if (this.combo >= 100 && this.combo % 50 === 0) {
+      this.magnetizeAllPickups();
+      this.sound.playEvolution();
+      this.shakeMag = Math.max(this.shakeMag, 16);
+      this.addShockwave(this.player.x, this.player.y, 400, '#E879F9', 0.72, 9);
+      this.addShockwave(this.player.x, this.player.y, 310, '#FACC15', 0.58, 7);
+      this.addRipple(this.player.x, this.player.y, 560, '#E879F9', 0.95);
+      this.player.hp = Math.min(this.player.maxHp, this.player.hp + 30);
+      this.addOverdriveCharge(40);
+      this.addFloatingText(this.player.x, this.player.y - 50, `DEUS DA ARENA · ${this.combo}×!`, '#FDE047', 23, true);
+      const blastDmg = this.player.baseDamage * 4.5 * this.getDamageMult();
+      for (const foe of this.enemies) {
+        if (foe.hp > 0 && foe.kind !== 'boss' && Math.hypot(foe.x - this.player.x, foe.y - this.player.y) <= 360) {
+          this.damageEnemy(foe, blastDmg, '#FDE047', true, false);
+        }
+      }
+      const gCoinVal = Math.round(22 * this.getCoinMult() * this.getGreedMult());
+      for (let i = 0; i < 8; i++) {
+        const a = (i * Math.PI * 2) / 8;
+        this.pickups.push({
+          id: this.nextId++,
+          kind: 'coin',
+          tier: 3,
+          x: this.player.x,
+          y: this.player.y,
+          vx: Math.cos(a) * 185,
+          vy: Math.sin(a) * 185,
+          value: gCoinVal,
+          radius: 9.5,
+          color: '#FDE047',
+          bobPhase: Math.random() * Math.PI * 2,
+          magnetized: true,
+          life: 60,
+        });
+        this.pickups.push({
+          id: this.nextId++,
+          kind: 'xp',
+          tier: 3,
+          x: this.player.x,
+          y: this.player.y,
+          vx: Math.cos(a + 0.35) * 150,
+          vy: Math.sin(a + 0.35) * 150,
+          value: Math.round(40 * this.getXpMult()),
+          radius: 9.2,
+          color: '#E879F9',
+          bobPhase: Math.random() * Math.PI * 2,
+          magnetized: true,
+          life: 60,
+        });
+      }
+    }
 
     if (e.kind === 'boss') {
       this.bossesDefeated += 1;
@@ -6537,7 +7190,7 @@ export class NeonSwarmEngine {
           y: e.y,
           vx: Math.cos(a) * spd,
           vy: Math.sin(a) * spd,
-          value: 34,
+          value: Math.round(34 * this.getXpMult()),
           radius: 9,
           color: '#E879F9',
           bobPhase: Math.random() * Math.PI * 2,
@@ -6643,7 +7296,12 @@ export class NeonSwarmEngine {
       e.kind === 'pyroknight' ||
       e.kind === 'voidoracle' ||
       e.kind === 'crystalviper' ||
-      e.kind === 'ionwarden';
+      e.kind === 'ionwarden' ||
+      e.kind === 'photonlancer' ||
+      e.kind === 'venomhydra' ||
+      e.kind === 'quakebeetle' ||
+      e.kind === 'astralwisp' ||
+      e.kind === 'obsidianfang';
     this.sound.playEnemyExplode(isBig);
     if (isBig) {
       this.shakeMag = Math.max(this.shakeMag, 6);
@@ -6654,21 +7312,78 @@ export class NeonSwarmEngine {
 
     const xpTier: 1 | 2 | 3 = isBig ? 3 : isSpecialRanged ? 2 : 1;
     const comboMult = this.getComboMult();
-    this.pickups.push({
-      id: this.nextId++,
-      kind: 'xp',
-      tier: xpTier,
-      x: e.x,
-      y: e.y,
-      vx: (Math.random() - 0.5) * 70,
-      vy: (Math.random() - 0.5) * 70,
-      value: Math.round(e.xpValue * (1 + (comboMult - 1) * 0.35)),
-      radius: xpTier === 3 ? 8.5 : xpTier === 2 ? 7 : 5.8,
-      color: xpTier === 3 ? '#C084FC' : xpTier === 2 ? '#22D3EE' : '#34D399',
-      bobPhase: Math.random() * Math.PI * 2,
-      magnetized: false,
-      life: 48,
-    });
+    const xpMult = this.getXpMult();
+    const xpLv = this.save.upgrades.xpBoost;
+    const baseXpVal = Math.round(e.xpValue * xpMult * (1 + (comboMult - 1) * 0.35));
+
+    // Fragmentos de XP Hangar upgrade spawns bonus extra glowing crystals!
+    const guaranteedBonus = Math.min(3, Math.floor(xpLv / 20));
+    const extraChance = Math.min(0.95, (xpLv % 20) * 0.05);
+    const extraFragments = guaranteedBonus + (xpLv > 0 && Math.random() < extraChance ? 1 : 0);
+    const totalXpDrops = 1 + extraFragments;
+
+    for (let xi = 0; xi < totalXpDrops; xi++) {
+      const tierHere: 1 | 2 | 3 = xi > 0 ? Math.min(3, xpTier + 1) as 1 | 2 | 3 : xpTier;
+      this.pickups.push({
+        id: this.nextId++,
+        kind: 'xp',
+        tier: tierHere,
+        x: e.x + (xi > 0 ? (Math.random() - 0.5) * 26 : 0),
+        y: e.y + (xi > 0 ? (Math.random() - 0.5) * 26 : 0),
+        vx: (Math.random() - 0.5) * (xi > 0 ? 115 : 70),
+        vy: (Math.random() - 0.5) * (xi > 0 ? 115 : 70),
+        value: xi > 0 ? Math.round(baseXpVal * 0.85) : baseXpVal,
+        radius: tierHere === 3 ? 8.5 : tierHere === 2 ? 7 : 5.8,
+        color: tierHere === 3 ? '#C084FC' : tierHere === 2 ? '#22D3EE' : '#34D399',
+        bobPhase: Math.random() * Math.PI * 2,
+        magnetized: false,
+        life: 48,
+      });
+    }
+
+    // Addictive Lucky Drop ("SORTE!") burst: sudden mini-jackpot of XP crystals & gold!
+    const luckyChance = Math.min(0.16, 0.05 + xpLv * 0.001 + (comboMult >= 3 ? 0.03 : 0));
+    if (this.phase === 'playing' && Math.random() < luckyChance) {
+      this.addFloatingText(e.x, e.y - 22, 'SORTE! ✨', '#FDE047', 15.5, true);
+      this.addShockwave(e.x, e.y, 70, '#FDE047', 0.35, 3.5);
+      const luckCoin = Math.round(Math.max(8, e.coinValue * 1.4) * this.getCoinMult() * this.getGreedMult() * comboMult);
+      for (let li = 0; li < 2; li++) {
+        const la = Math.random() * Math.PI * 2;
+        this.pickups.push({
+          id: this.nextId++,
+          kind: 'coin',
+          tier: 3,
+          x: e.x,
+          y: e.y,
+          vx: Math.cos(la) * 125,
+          vy: Math.sin(la) * 125,
+          value: luckCoin,
+          radius: 9,
+          color: '#FDE047',
+          bobPhase: Math.random() * Math.PI * 2,
+          magnetized: false,
+          life: 52,
+        });
+      }
+      for (let li = 0; li < 2; li++) {
+        const la = Math.random() * Math.PI * 2;
+        this.pickups.push({
+          id: this.nextId++,
+          kind: 'xp',
+          tier: 3,
+          x: e.x,
+          y: e.y,
+          vx: Math.cos(la) * 110,
+          vy: Math.sin(la) * 110,
+          value: Math.round(baseXpVal * 1.1),
+          radius: 8.8,
+          color: '#E879F9',
+          bobPhase: Math.random() * Math.PI * 2,
+          magnetized: false,
+          life: 48,
+        });
+      }
+    }
 
     // Generous, exciting tiered coin drops scaled by Greed & Combo!
     const coinMult = this.getCoinMult() * this.getGreedMult() * comboMult;
@@ -6943,13 +7658,15 @@ export class NeonSwarmEngine {
         nextLevel: nextLv,
         maxLevel: def.maxLevel,
         name: def.name,
-        description: def.levelDescriptions[nextLv - 1],
+        description:
+          def.levelDescriptions[nextLv - 1] ??
+          `Nv. ${nextLv}: +dano, velocidade e alcance amplificados!`,
         color: def.color,
         accent: def.accent,
         isEvolution: false,
         fusionReady:
-          (id === 'multishot' && nextLv === 5 && this.player.upgrades.chain === 5) ||
-          (id === 'chain' && nextLv === 5 && this.player.upgrades.multishot === 5),
+          (id === 'multishot' && nextLv === 5 && this.player.upgrades.chain >= 5) ||
+          (id === 'chain' && nextLv === 5 && this.player.upgrades.multishot >= 5),
       });
     }
 

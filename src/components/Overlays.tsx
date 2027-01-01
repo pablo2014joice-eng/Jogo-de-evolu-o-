@@ -647,21 +647,33 @@ export function LevelUpOverlay({
                       FUSÃO EVOLUÍDA · MÚLTIPLO + RAIO
                     </span>
                   ) : (
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-xs font-num text-slate-400">
+                    <div className="flex items-center gap-2 w-full">
+                      <span className="text-xs font-num text-slate-300 shrink-0">
                         Nv.{c.nextLevel}/{c.maxLevel}
                       </span>
-                      <div className="flex items-center gap-1">
-                        {Array.from({ length: c.maxLevel }).map((_, i) => (
-                          <span
-                            key={i}
-                            className="w-3.5 h-1.5 rounded-xs"
+                      {c.maxLevel > 5 ? (
+                        <div className="flex-1 h-2 max-w-[140px] rounded-full bg-slate-800/90 overflow-hidden border border-slate-700/60">
+                          <div
+                            className="h-full rounded-full transition-all duration-200"
                             style={{
-                              backgroundColor: i < c.nextLevel ? c.color : 'rgba(148,163,184,0.2)',
+                              width: `${Math.min(100, Math.round((c.nextLevel / c.maxLevel) * 100))}%`,
+                              backgroundColor: c.color,
                             }}
                           />
-                        ))}
-                      </div>
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-1">
+                          {Array.from({ length: c.maxLevel }).map((_, i) => (
+                            <span
+                              key={i}
+                              className="w-3.5 h-1.5 rounded-xs"
+                              style={{
+                                backgroundColor: i < c.nextLevel ? c.color : 'rgba(148,163,184,0.2)',
+                              }}
+                            />
+                          ))}
+                        </div>
+                      )}
                     </div>
                   )}
 

@@ -26,9 +26,14 @@ export type UpgradeId =
   | 'meteor'
   | 'prism'
   | 'pulse'
+  | 'shuriken'
+  | 'laserRing'
+  | 'homingArc'
+  | 'nanoBees'
+  | 'cometRain'
   | 'plasmaStorm';
 
-export type ShopUpgradeId = 'damage' | 'maxHp' | 'speed' | 'regen' | 'magnet' | 'crit' | 'greed';
+export type ShopUpgradeId = 'damage' | 'maxHp' | 'speed' | 'regen' | 'magnet' | 'crit' | 'greed' | 'xpBoost';
 
 export interface UpgradeDef {
   id: UpgradeId;
@@ -48,7 +53,7 @@ export const UPGRADE_DEFS: Record<UpgradeId, UpgradeDef> = {
     shortName: 'Múltiplo',
     color: '#22D3EE',
     accent: '#0891B2',
-    maxLevel: 5,
+    maxLevel: 15,
     levelDescriptions: [
       'Dispara +1 projétil extra em leque',
       '+2 projéteis e +15% de dano por tiro',
@@ -63,7 +68,7 @@ export const UPGRADE_DEFS: Record<UpgradeId, UpgradeDef> = {
     shortName: 'Orbe',
     color: '#E879F9',
     accent: '#A21CAF',
-    maxLevel: 5,
+    maxLevel: 15,
     levelDescriptions: [
       'Cria 2 esferas de plasma ao redor do drone',
       '3 esferas girando com maior velocidade',
@@ -78,7 +83,7 @@ export const UPGRADE_DEFS: Record<UpgradeId, UpgradeDef> = {
     shortName: 'Raio',
     color: '#38BDF8',
     accent: '#0284C7',
-    maxLevel: 5,
+    maxLevel: 15,
     levelDescriptions: [
       'Arco elétrico salta entre 3 inimigos',
       '4 saltos com recarga mais rápida',
@@ -93,7 +98,7 @@ export const UPGRADE_DEFS: Record<UpgradeId, UpgradeDef> = {
     shortName: 'Mísseis',
     color: '#F97316',
     accent: '#C2410C',
-    maxLevel: 5,
+    maxLevel: 15,
     levelDescriptions: [
       'Lança 1 míssil teleguiado explosivo',
       '2 mísseis com maior velocidade de curva',
@@ -108,7 +113,7 @@ export const UPGRADE_DEFS: Record<UpgradeId, UpgradeDef> = {
     shortName: 'PEM',
     color: '#818CF8',
     accent: '#4F46E5',
-    maxLevel: 5,
+    maxLevel: 15,
     levelDescriptions: [
       'Emite onda de choque que empurra e fere inimigos',
       'Alcance +25% e recarga mais rápida',
@@ -123,7 +128,7 @@ export const UPGRADE_DEFS: Record<UpgradeId, UpgradeDef> = {
     shortName: 'Lâmina',
     color: '#2DD4BF',
     accent: '#0F766E',
-    maxLevel: 5,
+    maxLevel: 15,
     levelDescriptions: [
       'Arremessa 1 lâmina giratória que vai e volta',
       '2 lâminas em direções opostas',
@@ -138,7 +143,7 @@ export const UPGRADE_DEFS: Record<UpgradeId, UpgradeDef> = {
     shortName: 'Escudo',
     color: '#60A5FA',
     accent: '#2563EB',
-    maxLevel: 5,
+    maxLevel: 15,
     levelDescriptions: [
       'Cria barreira que absorve 1 golpe (recarga 14s)',
       'Recarrega mais rápido (11s) e explode ao quebrar',
@@ -153,7 +158,7 @@ export const UPGRADE_DEFS: Record<UpgradeId, UpgradeDef> = {
     shortName: 'Aliado',
     color: '#38BDF8',
     accent: '#0369A1',
-    maxLevel: 5,
+    maxLevel: 15,
     levelDescriptions: [
       'Invoca 1 drone de escolta que atira automaticamente',
       '2 drones de escolta cobrindo os flancos',
@@ -168,7 +173,7 @@ export const UPGRADE_DEFS: Record<UpgradeId, UpgradeDef> = {
     shortName: 'Gelo',
     color: '#67E8F9',
     accent: '#0E7490',
-    maxLevel: 5,
+    maxLevel: 15,
     levelDescriptions: [
       'Onda glacial que fere e desacelera inimigos em 40%',
       'Alcance +25% e lentidão mais prolongada',
@@ -183,7 +188,7 @@ export const UPGRADE_DEFS: Record<UpgradeId, UpgradeDef> = {
     shortName: 'Torre',
     color: '#A78BFA',
     accent: '#6D28D9',
-    maxLevel: 5,
+    maxLevel: 15,
     levelDescriptions: [
       'Posiciona 1 torre holográfica automática na arena',
       'Permite 2 torres ativas simultaneamente',
@@ -198,7 +203,7 @@ export const UPGRADE_DEFS: Record<UpgradeId, UpgradeDef> = {
     shortName: 'Trovão',
     color: '#FDE047',
     accent: '#CA8A04',
-    maxLevel: 5,
+    maxLevel: 15,
     levelDescriptions: [
       'Invoca 1 pilar de raio vertical no inimigo mais forte',
       '2 pilares simultâneos com explosão elétrica',
@@ -213,7 +218,7 @@ export const UPGRADE_DEFS: Record<UpgradeId, UpgradeDef> = {
     shortName: 'Serra',
     color: '#F43F5E',
     accent: '#BE123C',
-    maxLevel: 5,
+    maxLevel: 15,
     levelDescriptions: [
       'Cria 1 serra giratória externa que retalha inimigos',
       '2 serras mais rápidas com maior raio de corte',
@@ -228,7 +233,7 @@ export const UPGRADE_DEFS: Record<UpgradeId, UpgradeDef> = {
     shortName: 'Vórtice',
     color: '#8B5CF6',
     accent: '#4C1D95',
-    maxLevel: 5,
+    maxLevel: 15,
     levelDescriptions: [
       'Lança 1 singularidade que puxa e esmaga inimigos',
       'Raio gravitacional +25% e dano contínuo maior',
@@ -243,7 +248,7 @@ export const UPGRADE_DEFS: Record<UpgradeId, UpgradeDef> = {
     shortName: 'Chama',
     color: '#FB923C',
     accent: '#EA580C',
-    maxLevel: 5,
+    maxLevel: 15,
     levelDescriptions: [
       'Dispara onda de fogo que queima inimigos por 3s',
       'Cone mais largo com queimadura mais intensa',
@@ -258,7 +263,7 @@ export const UPGRADE_DEFS: Record<UpgradeId, UpgradeDef> = {
     shortName: 'Cadência',
     color: '#FB923C',
     accent: '#EA580C',
-    maxLevel: 5,
+    maxLevel: 15,
     levelDescriptions: [
       '+16% cadência de tiro · +8% movimento',
       '+32% cadência de tiro · +15% movimento',
@@ -273,7 +278,7 @@ export const UPGRADE_DEFS: Record<UpgradeId, UpgradeDef> = {
     shortName: 'Ímã',
     color: '#34D399',
     accent: '#059669',
-    maxLevel: 5,
+    maxLevel: 15,
     levelDescriptions: [
       '+45% alcance de coleta · +2 HP/seg',
       '+90% alcance de coleta · +4 HP/seg',
@@ -288,7 +293,7 @@ export const UPGRADE_DEFS: Record<UpgradeId, UpgradeDef> = {
     shortName: 'Meteoro',
     color: '#EF4444',
     accent: '#F97316',
-    maxLevel: 5,
+    maxLevel: 15,
     levelDescriptions: [
       'Convoca 1 meteoro de magma explosivo em inimigos próximos',
       '2 meteoros simultâneos com raio maior',
@@ -303,7 +308,7 @@ export const UPGRADE_DEFS: Record<UpgradeId, UpgradeDef> = {
     shortName: 'Prisma',
     color: '#38BDF8',
     accent: '#E879F9',
-    maxLevel: 5,
+    maxLevel: 15,
     levelDescriptions: [
       'Dispara fragmento de cristal que ricocheteia em 3 inimigos',
       '2 fragmentos com 4 ricochetes cada',
@@ -318,13 +323,88 @@ export const UPGRADE_DEFS: Record<UpgradeId, UpgradeDef> = {
     shortName: 'Sônica',
     color: '#14B8A6',
     accent: '#5EEAD4',
-    maxLevel: 5,
+    maxLevel: 15,
     levelDescriptions: [
       'Onda expansiva que empurra inimigos e causa dano',
       '+25% alcance e impacto mais forte',
       'Destrói projéteis inimigos atingidos pela onda',
       '+40% dano e recarga reduzida',
       'Superonda sônica maciça com atordoamento',
+    ],
+  },
+  shuriken: {
+    id: 'shuriken',
+    name: 'Shuriken Neon',
+    shortName: 'Shuriken',
+    color: '#F472B6',
+    accent: '#EC4899',
+    maxLevel: 15,
+    levelDescriptions: [
+      'Lança 2 shurikens giratórios que perfuram inimigos',
+      '3 shurikens com maior velocidade e dano',
+      '4 shurikens em leque perfurante',
+      '5 shurikens velozes com recarga reduzida',
+      '6 shurikens cortantes que atravessam enxames',
+    ],
+  },
+  laserRing: {
+    id: 'laserRing',
+    name: 'Anel Laser',
+    shortName: 'Anel',
+    color: '#06B6D4',
+    accent: '#67E8F9',
+    maxLevel: 15,
+    levelDescriptions: [
+      'Dispara 4 feixes de laser radiais ao redor do drone',
+      '5 feixes mais largos com dano ampliado',
+      '6 feixes sincronizados perfurando toda a área',
+      '7 feixes intensos com recarga acelerada',
+      '8 feixes formando estrela de plasma mortal',
+    ],
+  },
+  homingArc: {
+    id: 'homingArc',
+    name: 'Dardos Guiados',
+    shortName: 'Dardos',
+    color: '#C084FC',
+    accent: '#A855F7',
+    maxLevel: 15,
+    levelDescriptions: [
+      'Rajada de 2 dardos de energia que perseguem o alvo',
+      '3 dardos mais rápidos com curva precisa',
+      '4 dardos perfurantes de alta voltagem',
+      '5 dardos rastreando múltiplos inimigos',
+      '6 dardos cósmicos em fogo contínuo',
+    ],
+  },
+  nanoBees: {
+    id: 'nanoBees',
+    name: 'Enxame Nano',
+    shortName: 'Enxame',
+    color: '#4ADE80',
+    accent: '#16A34A',
+    maxLevel: 15,
+    levelDescriptions: [
+      'Envia 2 nano-ferrões que perseguem e corroem inimigos',
+      '3 nano-ferrões velozes com dano ampliado',
+      '4 nano-ferrões que atravessam escudos mais rápido',
+      '5 nano-ferrões em ataque teleguiado',
+      '6 nano-ferrões letais em enxame constante',
+    ],
+  },
+  cometRain: {
+    id: 'cometRain',
+    name: 'Cometas Cósmicos',
+    shortName: 'Cometa',
+    color: '#818CF8',
+    accent: '#38BDF8',
+    maxLevel: 15,
+    levelDescriptions: [
+      'Invoca 1 cometa glacial que explode e congela a área',
+      '2 cometas simultâneos com raio ampliado',
+      '3 cometas congelantes com dano reforçado',
+      '4 cometas em rápida sequência orbital',
+      '5 cometas absolutos paralisando o campo',
     ],
   },
   plasmaStorm: {
@@ -359,6 +439,11 @@ export const BASE_UPGRADE_ORDER: UpgradeId[] = [
   'meteor',
   'prism',
   'pulse',
+  'shuriken',
+  'laserRing',
+  'homingArc',
+  'nanoBees',
+  'cometRain',
   'haste',
   'magnet',
 ];
@@ -530,6 +615,16 @@ export const SHOP_UPGRADES: ShopUpgradeDef[] = [
     costMult: 1.0,
     perLevelLabel: (lv) => `+${lv * 15}%`,
   },
+  {
+    id: 'xpBoost',
+    name: 'Fragmentos de XP',
+    description: 'Gera mais fragmentos de XP para subir de nível e escolher habilidades muito mais rápido.',
+    color: '#C084FC',
+    maxLevel: 345,
+    baseCost: 30,
+    costMult: 1.0,
+    perLevelLabel: (lv) => `+${lv * 18}% XP · +${Math.min(100, lv * 5)}% Extra`,
+  },
 ];
 
 export function getShopCost(def: ShopUpgradeDef, currentLevel: number): number {
@@ -641,7 +736,17 @@ export type BossArchetype =
   | 'voidtitan'
   | 'infernox'
   | 'glacialrex'
-  | 'omegacrown';
+  | 'omegacrown'
+  | 'solarempress'
+  | 'abyssleviathan'
+  | 'stormtitan'
+  | 'crimsonshogun'
+  | 'crystalseraph'
+  | 'ironoverlord'
+  | 'nebulawitch'
+  | 'frostmonarch'
+  | 'chaosgod'
+  | 'eternitycore';
 
 export type MiniBossArchetype =
   | 'executor'
@@ -660,7 +765,17 @@ export type MiniBossArchetype =
   | 'abysswarden'
   | 'neonsamura'
   | 'cryoarchon'
-  | 'thunderlord';
+  | 'thunderlord'
+  | 'bloodreaper'
+  | 'starforge'
+  | 'voidmatriarch'
+  | 'ironbehemoth'
+  | 'plasmaphoenix'
+  | 'frostvalkyrie'
+  | 'stormshaman'
+  | 'prismqueen'
+  | 'cyberphantom'
+  | 'chaosjester';
 
 export interface MiniBossHudInfo {
   name: string;
@@ -776,6 +891,11 @@ export type EnemyKind =
   | 'voidoracle'
   | 'crystalviper'
   | 'ionwarden'
+  | 'photonlancer'
+  | 'venomhydra'
+  | 'quakebeetle'
+  | 'astralwisp'
+  | 'obsidianfang'
   | 'dasher'
   | 'splitter'
   | 'shielder'
@@ -815,6 +935,11 @@ export interface PlayerState {
   meteorCooldown: number;
   prismCooldown: number;
   pulseCooldown: number;
+  shurikenCooldown: number;
+  laserRingCooldown: number;
+  homingArcCooldown: number;
+  nanoBeesCooldown: number;
+  cometRainCooldown: number;
   droneAngle: number;
   sawAngle: number;
   shieldCharges: number;

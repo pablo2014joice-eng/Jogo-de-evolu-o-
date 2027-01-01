@@ -15,6 +15,7 @@ import {
   getNextCoinMedalProgress,
   getNextMedalProgress,
   getSeasonInfo,
+  getSeasonRankValues,
   getStoredSeasonMedal,
   pickHighestSingleMedal,
   recordSeasonCheckpoint,
@@ -492,9 +493,16 @@ export function LeaderboardOverlay({
 
   useEffect(() => {
     const id = window.setInterval(() => {
-      setSeason(getSeasonInfo());
+      const next = getSeasonInfo();
+      setSeason((prev) => {
+        if (next.seasonNumber > prev.seasonNumber) {
+          void loadRank();
+        }
+        return next;
+      });
     }, 1000);
     return () => window.clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const loadRank = async () => {
@@ -589,9 +597,43 @@ export function LeaderboardOverlay({
     }
   };
 
-  const myEntry = user ? entries.find((e) => e.ownerId === user.uid) ?? null : null;
-  const effectiveMyTime = Math.max(totalPlayTime, myEntry?.totalPlayTime ?? 0);
-  const effectiveMyCoins = Math.max(totalCoins, myEntry?.totalCoins ?? 0);
+  const seasonalMy = getSeasonRankValues(season.seasonNumber, totalPlayTime, totalCoins);
+  const displayEntries = entries.map((entry) => {
+    if (user && entry.ownerId === user.uid) {
+      return {
+        ...entry,
+        totalPlayTime: seasonalMy.rankPlayTime,
+        totalCoins: seasonalMy.rankCoins,
+      };
+    }
+    return entry;
+  });
+
+  // Re-rank displayed entries cleanly using seasonal values
+  displayEntries.sort((a, b) =>
+    b.totalPlayTime !== a.totalPlayTime ? b.totalPlayTime - a.totalPlayTime : b.totalCoins - a.totalCoins
+  );
+  displayEntries.forEach((item, idx) => {
+    item.rank = idx + 1;
+    item.medal =
+      idx === 0 && item.totalPlayTime > 0
+        ? 'campeao'
+        : getBaseMedalForTime(item.totalPlayTime);
+  });
+  const sortedDisplayCoins = [...displayEntries].sort((a, b) =>
+    b.totalCoins !== a.totalCoins ? b.totalCoins - a.totalCoins : b.totalPlayTime - a.totalPlayTime
+  );
+  sortedDisplayCoins.forEach((item, idx) => {
+    item.coinRank = idx + 1;
+    item.coinMedal =
+      idx === 0 && item.totalCoins > 0
+        ? 'campeao'
+        : getBaseMedalForCoins(item.totalCoins);
+  });
+
+  const myEntry = user ? displayEntries.find((e) => e.ownerId === user.uid) ?? null : null;
+  const effectiveMyTime = seasonalMy.rankPlayTime;
+  const effectiveMyCoins = seasonalMy.rankCoins;
   const myTimeMedal: MedalTier = myEntry?.medal ?? getBaseMedalForTime(effectiveMyTime);
   const myCoinMedal: MedalTier = myEntry?.coinMedal ?? getBaseMedalForCoins(effectiveMyCoins);
   const mySingleProjectedMedal = pickHighestSingleMedal(myTimeMedal, myCoinMedal);
@@ -629,8 +671,8 @@ export function LeaderboardOverlay({
   };
   const sortedForMode =
     mode === 'time'
-      ? entries
-      : [...entries].sort((a, b) => a.coinRank - b.coinRank);
+      ? displayEntries
+      : [...displayEntries].sort((a, b) => a.coinRank - b.coinRank);
 
   for (const entry of sortedForMode) {
     const r = mode === 'time' ? entry.rank : entry.coinRank;
@@ -683,7 +725,7 @@ export function LeaderboardOverlay({
           {/* 7-day rule & single earned medal indicator */}
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2 bg-[#081A38]/75 border border-sky-200/30 rounded-lg px-2.5 py-1.5 text-[10px] sm:text-[11px] text-sky-100 font-bold">
             <span>
-              As medalhas <strong className="text-amber-300">só são ganhas ao fim dos 7 dias</strong> (apenas <strong className="text-amber-300">1 medalha</strong> final por pessoa).
+              Ao fim da temporada, <strong className="text-amber-300">tempo e moedas do rank zeram</strong> (suas moedas do Hangar ficam intactas!) e cada jogador recebe <strong className="text-amber-300">1 medalha</strong>.
             </span>
             {earnedMedal ? (
               <span className="inline-flex items-center gap-1 bg-amber-400/20 border border-amber-300/70 text-amber-200 rounded-md px-2 py-0.5 font-display font-black shrink-0">

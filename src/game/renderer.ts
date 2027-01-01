@@ -1365,23 +1365,36 @@ function drawEnemies(
       ctx.arc(0, 0, e.radius * (e.kind === 'boss' ? 1.7 : e.elite ? 1.85 : 1.58), 0, Math.PI * 2);
       ctx.fill();
 
-      // Enhanced double rim contour + tactical corner pips for attacking enemies
+      // Enhanced segmented double rim contour + counter-rotating tactical nodes for attacking enemies
       if (e.kind !== 'swarm' && e.kind !== 'boss' && e.kind !== 'miniboss') {
-        const pulse = 0.34 + 0.16 * Math.sin(t * 6.5 + e.id);
+        const pulse = 0.4 + 0.2 * Math.sin(t * 7.2 + e.id);
         ctx.strokeStyle = hexWithAlpha(e.coreColor, pulse);
-        ctx.lineWidth = 1.4;
+        ctx.lineWidth = 1.65;
         ctx.beginPath();
-        ctx.arc(0, 0, e.radius + 3.6, 0, Math.PI * 2);
+        ctx.arc(0, 0, e.radius + 4.2, 0, Math.PI * 2);
         ctx.stroke();
+
+        // Segmented outer targeting halo
+        ctx.save();
+        ctx.rotate(-t * 1.4 + e.id * 0.7);
+        ctx.strokeStyle = hexWithAlpha(e.color, 0.58);
+        ctx.lineWidth = 1.5;
+        for (let k = 0; k < 3; k++) {
+          const sa = (k * Math.PI * 2) / 3;
+          ctx.beginPath();
+          ctx.arc(0, 0, e.radius + 7.2, sa, sa + 0.62);
+          ctx.stroke();
+        }
+        ctx.restore();
 
         // Orbiting glowing energy nodes around attacking enemies
         ctx.save();
-        ctx.rotate(t * 1.9 + e.id * 1.3);
-        ctx.fillStyle = hexWithAlpha(e.coreColor, 0.85);
-        for (let k = 0; k < 2; k++) {
-          const oa = k * Math.PI;
+        ctx.rotate(t * 2.2 + e.id * 1.3);
+        ctx.fillStyle = hexWithAlpha(e.coreColor, 0.92);
+        for (let k = 0; k < 3; k++) {
+          const oa = (k * Math.PI * 2) / 3;
           ctx.beginPath();
-          ctx.arc(Math.cos(oa) * (e.radius + 3.6), Math.sin(oa) * (e.radius + 3.6), 2.0, 0, Math.PI * 2);
+          ctx.arc(Math.cos(oa) * (e.radius + 4.2), Math.sin(oa) * (e.radius + 4.2), 2.15, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();
@@ -2757,6 +2770,108 @@ function drawEnemies(
       ctx.beginPath();
       ctx.arc(0, 0, r * 0.2, 0, Math.PI * 2);
       ctx.fill();
+    } else if (e.kind === 'photonlancer') {
+      // Sleek cyan-white lance craft with twin swept energy rails
+      const r = e.radius;
+      ctx.rotate(e.angle);
+      ctx.fillStyle = flash ? '#FFFFFF' : '#082F49';
+      ctx.strokeStyle = '#38BDF8';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(r * 1.25, 0);
+      ctx.lineTo(-r * 0.7, -r * 0.85);
+      ctx.lineTo(-r * 0.35, 0);
+      ctx.lineTo(-r * 0.7, r * 0.85);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#E0F2FE';
+      ctx.beginPath();
+      ctx.moveTo(r * 0.75, 0);
+      ctx.lineTo(-r * 0.1, -r * 0.28);
+      ctx.lineTo(-r * 0.1, r * 0.28);
+      ctx.closePath();
+      ctx.fill();
+    } else if (e.kind === 'venomhydra') {
+      // Emerald-lime tri-fang bio-mech with pulsing venom core
+      const r = e.radius;
+      ctx.rotate(e.angle);
+      ctx.fillStyle = flash ? '#FFFFFF' : '#052E16';
+      ctx.strokeStyle = '#4ADE80';
+      ctx.lineWidth = 2.7;
+      for (const fy of [-r * 0.58, 0, r * 0.58]) {
+        ctx.beginPath();
+        ctx.moveTo(r * 1.05, fy * 0.6);
+        ctx.lineTo(-r * 0.55, fy - r * 0.28);
+        ctx.lineTo(-r * 0.55, fy + r * 0.28);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#BBF7D0';
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.32, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (e.kind === 'quakebeetle') {
+      // Heavy amber armored octagon beetle with glowing seismic plates
+      const r = e.radius;
+      ctx.rotate(e.angle);
+      ctx.fillStyle = flash ? '#FFFFFF' : '#451A03';
+      ctx.strokeStyle = '#F59E0B';
+      ctx.lineWidth = 3.2;
+      drawPolygon(ctx, 8, r * 0.96);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#FBBF24';
+      ctx.beginPath();
+      ctx.rect(-r * 0.45, -r * 0.55, r * 0.9, r * 0.28);
+      ctx.rect(-r * 0.45, r * 0.27, r * 0.9, r * 0.28);
+      ctx.fill();
+      ctx.fillStyle = '#FEF3C7';
+      ctx.beginPath();
+      ctx.arc(r * 0.12, 0, r * 0.22, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (e.kind === 'astralwisp') {
+      // Floating violet-gold celestial wisp with counter-rotating orbits
+      const r = e.radius;
+      ctx.save();
+      ctx.rotate(t * 2.8 + e.id);
+      ctx.strokeStyle = '#E879F9';
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, r * 1.15, r * 0.46, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = flash ? '#FFFFFF' : '#3B0764';
+      ctx.strokeStyle = '#C084FC';
+      ctx.lineWidth = 2.5;
+      drawPolygon(ctx, 4, r * 0.88);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#FEF08A';
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.3, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (e.kind === 'obsidianfang') {
+      // Razor crimson-obsidian predator with swept blade fins
+      const r = e.radius;
+      ctx.rotate(e.angle);
+      ctx.fillStyle = flash ? '#FFFFFF' : '#1F0510';
+      ctx.strokeStyle = '#E11D48';
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.moveTo(r * 1.18, 0);
+      ctx.lineTo(r * 0.1, -r * 0.95);
+      ctx.lineTo(-r * 0.92, -r * 0.45);
+      ctx.lineTo(-r * 0.42, 0);
+      ctx.lineTo(-r * 0.92, r * 0.45);
+      ctx.lineTo(r * 0.1, r * 0.95);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#FDA4AF';
+      drawPolygon(ctx, 3, r * 0.38);
+      ctx.fill();
     } else if (e.kind === 'miniboss') {
       drawMiniBossModel(ctx, e, t, flash);
     } else if (e.kind === 'boss') {
@@ -2903,6 +3018,11 @@ function drawEnemies(
         e.kind === 'voidoracle' ||
         e.kind === 'crystalviper' ||
         e.kind === 'ionwarden' ||
+        e.kind === 'photonlancer' ||
+        e.kind === 'venomhydra' ||
+        e.kind === 'quakebeetle' ||
+        e.kind === 'astralwisp' ||
+        e.kind === 'obsidianfang' ||
         e.kind === 'shielder' ||
         e.kind === 'splitter')
     ) {
@@ -3615,6 +3735,90 @@ function drawBossModel(ctx: CanvasRenderingContext2D, e: EnemyEntity, t: number,
     ctx.fillStyle = '#FFFFFF';
     drawPolygon(ctx, 5, r * 0.42);
     ctx.fill();
+  } else if (arch === 'solarempress') {
+    ctx.save(); ctx.rotate(t * 0.52);
+    for (let i = 0; i < 8; i++) {
+      ctx.save(); ctx.rotate((i * Math.PI) / 4);
+      ctx.fillStyle = flash ? '#FFFFFF' : '#FB923C';
+      ctx.beginPath(); ctx.moveTo(r * 0.72, -10); ctx.lineTo(r * 1.32, 0); ctx.lineTo(r * 0.72, 10); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+    ctx.fillStyle = flash ? '#FFFFFF' : '#431407'; ctx.strokeStyle = '#FEF08A'; ctx.lineWidth = 4.2;
+    drawPolygon(ctx, 8, r * 0.78); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#FEF08A'; ctx.beginPath(); ctx.arc(0, 0, r * 0.34, 0, Math.PI * 2); ctx.fill();
+  } else if (arch === 'abyssleviathan') {
+    ctx.save(); ctx.rotate(-t * 0.42);
+    ctx.strokeStyle = '#22D3EE'; ctx.lineWidth = 3.6;
+    for (let i = 0; i < 4; i++) { const a = (i * Math.PI) / 2; ctx.beginPath(); ctx.arc(0, 0, r * 1.18, a, a + 0.9); ctx.stroke(); }
+    ctx.restore();
+    ctx.fillStyle = flash ? '#FFFFFF' : '#172554'; ctx.strokeStyle = '#3B82F6'; ctx.lineWidth = 4.4;
+    drawPolygon(ctx, 7, r * 0.88); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#22D3EE'; drawPolygon(ctx, 3, r * 0.42); ctx.fill();
+  } else if (arch === 'stormtitan') {
+    ctx.save(); ctx.rotate(t * 0.9);
+    ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 3.4;
+    for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3; ctx.beginPath(); ctx.arc(0, 0, r * 1.26, a, a + 0.45); ctx.stroke(); }
+    ctx.restore();
+    ctx.fillStyle = flash ? '#FFFFFF' : '#422006'; ctx.strokeStyle = '#EAB308'; ctx.lineWidth = 4.5;
+    drawPolygon(ctx, 6, r * 0.9); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#FFFFFF'; drawPolygon(ctx, 4, r * 0.4); ctx.fill();
+  } else if (arch === 'crimsonshogun') {
+    ctx.save(); ctx.rotate(-t * 0.72);
+    for (let i = 0; i < 4; i++) {
+      ctx.save(); ctx.rotate((i * Math.PI) / 2);
+      ctx.fillStyle = flash ? '#FFFFFF' : '#DC2626';
+      ctx.beginPath(); ctx.moveTo(0, -14); ctx.lineTo(r * 1.38, 0); ctx.lineTo(0, 14); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+    ctx.fillStyle = flash ? '#FFFFFF' : '#450A0A'; ctx.strokeStyle = '#FECACA'; ctx.lineWidth = 4.0;
+    drawPolygon(ctx, 8, r * 0.74); ctx.fill(); ctx.stroke();
+  } else if (arch === 'crystalseraph') {
+    ctx.save(); ctx.rotate(t * 0.55);
+    ctx.fillStyle = flash ? '#FFFFFF' : 'rgba(103, 232, 249, 0.25)'; ctx.strokeStyle = '#67E8F9'; ctx.lineWidth = 3.0;
+    for (let i = 0; i < 6; i++) { ctx.save(); ctx.rotate((i * Math.PI) / 3); drawPolygon(ctx, 4, r * 0.56); ctx.translate(r * 0.58, 0); ctx.fill(); ctx.stroke(); ctx.restore(); }
+    ctx.restore();
+    ctx.fillStyle = flash ? '#FFFFFF' : '#164E63'; ctx.strokeStyle = '#F5D0FE'; ctx.lineWidth = 4.0;
+    drawPolygon(ctx, 6, r * 0.72); ctx.fill(); ctx.stroke();
+  } else if (arch === 'ironoverlord') {
+    ctx.fillStyle = flash ? '#FFFFFF' : '#1E293B'; ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 5.2;
+    drawPolygon(ctx, 8, r * 0.98); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#F97316'; ctx.lineWidth = 3.6;
+    drawPolygon(ctx, 4, r * 0.65); ctx.stroke();
+    ctx.fillStyle = '#F97316'; ctx.beginPath(); ctx.arc(0, 0, r * 0.3, 0, Math.PI * 2); ctx.fill();
+  } else if (arch === 'nebulawitch') {
+    ctx.save(); ctx.rotate(t * 0.8);
+    ctx.strokeStyle = '#A78BFA'; ctx.lineWidth = 3.2;
+    ctx.beginPath(); ctx.ellipse(0, 0, r * 1.32, r * 0.52, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0, 0, r * 1.32, r * 0.52, Math.PI / 2, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = flash ? '#FFFFFF' : '#4A044E'; ctx.strokeStyle = '#D946EF'; ctx.lineWidth = 4.2;
+    drawPolygon(ctx, 6, r * 0.78); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#E9D5FF'; ctx.beginPath(); ctx.arc(0, 0, r * 0.28, 0, Math.PI * 2); ctx.fill();
+  } else if (arch === 'frostmonarch') {
+    ctx.save(); ctx.rotate(-t * 0.5);
+    ctx.strokeStyle = '#E0F2FE'; ctx.lineWidth = 3.2;
+    for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * r * 1.28, Math.sin(a) * r * 1.28); ctx.stroke(); }
+    ctx.restore();
+    ctx.fillStyle = flash ? '#FFFFFF' : '#0C4A6E'; ctx.strokeStyle = '#0EA5E9'; ctx.lineWidth = 4.2;
+    drawPolygon(ctx, 6, r * 0.82); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#FFFFFF'; drawPolygon(ctx, 3, r * 0.42); ctx.fill();
+  } else if (arch === 'chaosgod') {
+    ctx.save(); ctx.rotate(t * 1.1);
+    for (let i = 0; i < 5; i++) { const a = (i * Math.PI * 2) / 5; ctx.fillStyle = i % 2 === 0 ? '#F43F5E' : '#A855F7'; ctx.beginPath(); ctx.arc(Math.cos(a) * r * 1.18, Math.sin(a) * r * 1.18, 9, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
+    ctx.fillStyle = flash ? '#FFFFFF' : '#2E1065'; ctx.strokeStyle = '#F43F5E'; ctx.lineWidth = 4.5;
+    drawPolygon(ctx, 5, r * 0.9); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#A855F7'; drawPolygon(ctx, 5, r * 0.45); ctx.fill();
+  } else if (arch === 'eternitycore') {
+    ctx.save(); ctx.rotate(t * 0.65);
+    ctx.strokeStyle = '#22D3EE'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.arc(0, 0, r * 1.3, 0, Math.PI * 2); ctx.stroke();
+    ctx.rotate(-t * 1.3); ctx.strokeStyle = '#FDE047'; ctx.lineWidth = 3.2; drawPolygon(ctx, 8, r * 1.08); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = flash ? '#FFFFFF' : '#422006'; ctx.strokeStyle = '#FDE047'; ctx.lineWidth = 4.4;
+    drawPolygon(ctx, 12, r * 0.8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(0, 0, r * 0.36, 0, Math.PI * 2); ctx.fill();
   } else {
     // 1. SENTINELA ÔMEGA (classic armored dreadnought)
     ctx.save();
@@ -4945,6 +5149,65 @@ function drawMiniBossModel(
     ctx.beginPath();
     ctx.arc(0, 0, r * 0.28, 0, Math.PI * 2);
     ctx.fill();
+    ctx.restore();
+  } else if (arch === 'bloodreaper') {
+    ctx.save(); ctx.rotate(t * 1.5);
+    ctx.fillStyle = flash ? '#FFFFFF' : '#4C0519'; ctx.strokeStyle = primary; ctx.lineWidth = 3.5;
+    drawPolygon(ctx, 4, r * 1.04); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = accent; ctx.lineWidth = 2.6;
+    for (let i = 0; i < 2; i++) { const a = i * Math.PI; ctx.beginPath(); ctx.arc(0, 0, r * 1.24, a - 0.5, a + 0.5); ctx.stroke(); }
+    ctx.restore();
+  } else if (arch === 'starforge') {
+    ctx.save(); ctx.rotate(-t * 0.9);
+    ctx.fillStyle = flash ? '#FFFFFF' : '#451A03'; ctx.strokeStyle = primary; ctx.lineWidth = 3.6;
+    drawPolygon(ctx, 6, r * 0.96); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = accent; drawPolygon(ctx, 3, r * 0.48); ctx.fill();
+    ctx.restore();
+  } else if (arch === 'voidmatriarch') {
+    ctx.save(); ctx.rotate(t * 1.1);
+    ctx.fillStyle = flash ? '#FFFFFF' : '#3B0764'; ctx.strokeStyle = primary; ctx.lineWidth = 3.6;
+    drawPolygon(ctx, 7, r * 0.96); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = accent; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.ellipse(0, 0, r * 1.26, r * 0.45, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  } else if (arch === 'ironbehemoth') {
+    ctx.fillStyle = flash ? '#FFFFFF' : '#1E293B'; ctx.strokeStyle = primary; ctx.lineWidth = 4.2;
+    drawPolygon(ctx, 8, r * 1.02); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(0, 0, r * 0.34, 0, Math.PI * 2); ctx.fill();
+  } else if (arch === 'plasmaphoenix') {
+    ctx.save(); ctx.rotate(t * 1.3);
+    ctx.fillStyle = flash ? '#FFFFFF' : '#500724'; ctx.strokeStyle = primary; ctx.lineWidth = 3.4;
+    for (let i = 0; i < 3; i++) { ctx.save(); ctx.rotate((i * Math.PI * 2) / 3); ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(r * 1.24, 0); ctx.lineTo(0, 10); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
+    ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(0, 0, r * 0.32, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  } else if (arch === 'frostvalkyrie') {
+    ctx.save(); ctx.rotate(-t * 1.0);
+    ctx.fillStyle = flash ? '#FFFFFF' : '#082F49'; ctx.strokeStyle = primary; ctx.lineWidth = 3.4;
+    drawPolygon(ctx, 6, r * 0.94); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = accent; ctx.lineWidth = 2.4; drawPolygon(ctx, 3, r * 1.15); ctx.stroke();
+    ctx.restore();
+  } else if (arch === 'stormshaman') {
+    ctx.save(); ctx.rotate(t * 1.7);
+    ctx.fillStyle = flash ? '#FFFFFF' : '#134E4A'; ctx.strokeStyle = primary; ctx.lineWidth = 3.4;
+    drawPolygon(ctx, 5, r * 0.96); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(0, 0, r * 0.32, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  } else if (arch === 'prismqueen') {
+    ctx.save(); ctx.rotate(-t * 1.15);
+    ctx.fillStyle = flash ? '#FFFFFF' : '#4A044E'; ctx.strokeStyle = primary; ctx.lineWidth = 3.5;
+    drawPolygon(ctx, 8, r * 0.92); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = accent; ctx.lineWidth = 2.5; drawPolygon(ctx, 4, r * 1.16); ctx.stroke();
+    ctx.restore();
+  } else if (arch === 'cyberphantom') {
+    ctx.save(); ctx.rotate(t * 2.1);
+    ctx.fillStyle = flash ? '#FFFFFF' : '#1A2E05'; ctx.strokeStyle = primary; ctx.lineWidth = 3.4;
+    drawPolygon(ctx, 3, r * 1.08); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = accent; drawPolygon(ctx, 3, r * 0.45); ctx.fill();
+    ctx.restore();
+  } else if (arch === 'chaosjester') {
+    ctx.save(); ctx.rotate(t * 2.4);
+    ctx.fillStyle = flash ? '#FFFFFF' : '#31102E'; ctx.strokeStyle = primary; ctx.lineWidth = 3.2;
+    drawPolygon(ctx, 5, r * 0.98); ctx.fill(); ctx.stroke();
+    for (let i = 0; i < 4; i++) { const a = (i * Math.PI) / 2; ctx.fillStyle = i % 2 === 0 ? primary : accent; ctx.beginPath(); ctx.arc(Math.cos(a) * r * 1.18, Math.sin(a) * r * 1.18, 5, 0, Math.PI * 2); ctx.fill(); }
     ctx.restore();
   } else {
     // Astral Knight: golden-blue paladin star-shield with glowing lance cross

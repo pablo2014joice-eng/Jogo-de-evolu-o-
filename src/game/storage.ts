@@ -18,6 +18,7 @@ const DEFAULT_SAVE: SaveData = {
     magnet: 0,
     crit: 0,
     greed: 0,
+    xpBoost: 0,
   },
 };
 
@@ -49,6 +50,7 @@ export function loadSave(): SaveData {
         magnet: clampLevel(parsed.upgrades?.magnet, 345),
         crit: clampLevel(parsed.upgrades?.crit, 345),
         greed: clampLevel(parsed.upgrades?.greed, 345),
+        xpBoost: clampLevel(parsed.upgrades?.xpBoost, 345),
       },
     };
   } catch {
@@ -97,10 +99,15 @@ export function loadActiveRun(): ActiveRunSnapshot | null {
       meteor: 0,
       prism: 0,
       pulse: 0,
+      shuriken: 0,
+      laserRing: 0,
+      homingArc: 0,
+      nanoBees: 0,
+      cometRain: 0,
       plasmaStorm: clampLevel(p.player.upgrades?.plasmaStorm, 1),
     };
     for (const id of BASE_UPGRADE_ORDER) {
-      safeUpgrades[id] = clampLevel(p.player.upgrades?.[id], 5);
+      safeUpgrades[id] = clampLevel(p.player.upgrades?.[id], 15);
     }
     const maxHp = Math.max(100, Math.floor(Number.isFinite(p.player.maxHp) ? p.player.maxHp : 100));
     const hp = Math.max(1, Math.min(maxHp, Number.isFinite(p.player.hp) ? p.player.hp : maxHp));
